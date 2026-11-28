@@ -94,7 +94,7 @@ a{color:inherit}
 .nav ul a{display:block;padding:8px 14px;border-radius:999px;text-decoration:none;font-size:14px;opacity:.85}
 .nav ul a:hover{opacity:1;background:rgba(233,246,255,.1)}
 .btn{display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border-radius:999px;font-weight:600;font-size:15px;
-  text-decoration:none;border:0;cursor:pointer;transition:transform .2s, box-shadow .2s, background .2s}
+  font-family:inherit;text-decoration:none;border:0;cursor:pointer;transition:transform .2s, box-shadow .2s, background .2s}
 .btn:hover{transform:translateY(-1px)}
 .btn-ice{background:var(--ice);color:var(--abyss);box-shadow:0 8px 24px -8px rgba(0,30,80,.5)}
 .btn-ghost{background:rgba(233,246,255,.1);color:var(--ice);border:1px solid rgba(233,246,255,.3)}
@@ -216,6 +216,7 @@ section{position:relative}
 .form input::placeholder{color:rgba(233,246,255,.5)}
 .form input:focus,.form select:focus{border-color:var(--ice);background:rgba(233,246,255,.14)}
 .form .btn{justify-content:center;margin-top:4px}
+.form .btn:disabled{opacity:.6;cursor:progress;transform:none}
 .form .note{font-size:13px;color:rgba(233,246,255,.7);min-height:1.2em;margin:0}
 @media (max-width:860px){.cta-inner{grid-template-columns:1fr}}
 
@@ -429,7 +430,7 @@ footer a:hover{color:var(--ink)}
       <h2 id="join-title">Sẵn sàng<br>để xoay?</h2>
       <p>Để lại email — bạn sẽ là người đầu tiên nhận thông báo mở đăng ký, lịch tour và vé đêm chung kết.</p>
     </div>
-    <form class="form" id="joinForm" novalidate>
+    <form class="form" id="joinForm" novalidate style="position:relative">
       <div>
         <label for="name">Tên / nickname</label>
         <input id="name" name="name" autocomplete="nickname" placeholder="vd. Akai" required>
@@ -448,6 +449,7 @@ footer a:hover{color:var(--ink)}
           <option>Nhà tài trợ / Đối tác</option>
         </select>
       </div>
+      <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <button class="btn btn-ice" type="submit">Nhận thông báo
         <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
@@ -502,15 +504,29 @@ footer a:hover{color:var(--ink)}
     try { localStorage.setItem('xoay-theme', root.dataset.theme); } catch(e){}
   });
 
-  // form (front-end only — connect to your list provider)
+  // sign-up → Cloudflare Worker (/api/subscribe, stored in KV)
   const form = document.getElementById('joinForm'), note = document.getElementById('formNote');
-  form.addEventListener('submit', e => {
+  const btn = form.querySelector('button[type="submit"]');
+  form.addEventListener('submit', async e => {
     e.preventDefault();
-    const email = form.email.value.trim(), name = form.name.value.trim();
+    const email = form.email.value.trim(), name = form.name.value.trim(), role = form.role.value;
     if (!name) { note.textContent = 'Vui lòng nhập tên hoặc nickname.'; form.name.focus(); return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { note.textContent = 'Email chưa đúng định dạng.'; form.email.focus(); return; }
-    note.textContent = `Cảm ơn ${name}! Bạn đã có tên trong danh sách XOAY 2027.`;
-    form.reset();
+    btn.disabled = true; note.textContent = 'Đang gửi…';
+    try {
+      const res = await fetch('/api/subscribe', {
+        method: 'POST', headers: {'content-type': 'application/json'},
+        body: JSON.stringify({name, email, role, website: form.website.value})
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || 'Không gửi được. Vui lòng thử lại.');
+      note.textContent = data.existing
+        ? `${name}, bạn đã có tên trong danh sách rồi — hẹn gặp ở XOAY 2027!`
+        : `Cảm ơn ${name}! Bạn đã có tên trong danh sách XOAY 2027.`;
+      form.reset();
+    } catch (err) {
+      note.textContent = err.message;
+    } finally { btn.disabled = false; }
   });
 })();
 </script>
