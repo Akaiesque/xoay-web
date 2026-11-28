@@ -30,7 +30,18 @@ echo 'ADMIN_TOKEN="local-dev-token"' > .dev.vars
 npm run dev            # http://localhost:8787
 ```
 
-## Deploy (one-time setup)
+## Live
+
+https://xoay-2027.akaiesque.workers.dev
+
+## Deploy updates
+
+```sh
+npx wrangler login     # once
+npm run deploy
+```
+
+## First-time setup (already done for this account)
 
 ```sh
 npx wrangler login
