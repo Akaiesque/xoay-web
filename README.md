@@ -9,7 +9,8 @@ A static one-page site built on the XOAY 2027 brand kit, served by a Cloudflare 
 | `public/index.html` | The page (styles + script inline; brand tokens at the top of `<style>`) |
 | `public/404.html` | Branded not-found page |
 | `public/_headers` | Security headers (CSP, HSTS, etc.) and 30-day caching for `/assets/*` |
-| `public/assets/` | Transparent mark, social share image, logo, favicon, app icon |
+| `public/assets/` | Transparent mark, social share image, logo, favicon, app icon, event photos (`history/`) |
+| `public/assets/fonts/` | Young Display Bold (© Lê Phước Sang, SIL OFL 1.1, see `OFL.txt`), used for headings |
 | `src/worker.js` | Worker: the sign-up API (runs only for `/api/*`) |
 | `wrangler.jsonc` | Worker config: static assets + KV binding |
 
