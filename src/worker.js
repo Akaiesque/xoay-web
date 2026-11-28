@@ -10,11 +10,11 @@
  */
 
 const ROLES = [
-  "Thí sinh Battle",
-  "Thí sinh Showcase",
+  "Người tham dự",
+  "Thí sinh XOAY Battle",
   "Học viên Workshop",
-  "Khán giả / Cộng đồng",
   "Nhà tài trợ / Đối tác",
+  "Truyền thông / Báo chí",
 ];
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const RATE_LIMIT = 5; // sign-ups per IP per 10 minutes
@@ -74,7 +74,7 @@ async function subscribe(request, env) {
 
   const name = String(body.name || "").trim().slice(0, 80);
   const email = String(body.email || "").trim().toLowerCase().slice(0, 254);
-  const role = ROLES.includes(body.role) ? body.role : ROLES[3];
+  const role = ROLES.includes(body.role) ? body.role : ROLES[0];
 
   if (!name) return json({ error: "Vui lòng nhập tên hoặc nickname." }, 400);
   if (!EMAIL_RE.test(email)) return json({ error: "Email chưa đúng định dạng." }, 400);

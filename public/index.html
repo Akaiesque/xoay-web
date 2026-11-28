@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>XOAY 2027</title>
-<meta name="description" content="XOAY 2027 — mùa giải và triển lãm xoay bút của Việt Nam. Vietnam's pen spinning season: battles, showcases and workshops.">
+<meta name="description" content="XOAY 2027 — lần thứ sáu của sự kiện quay bút lớn nhất năm tại Việt Nam, do XOAY Vietnam và VNPS tổ chức. Workshop, XOAY Battle và cộng đồng quay bút Việt.">
 <meta name="theme-color" content="#0a3f86">
 <meta property="og:title" content="XOAY 2027">
-<meta property="og:description" content="Vietnam's pen spinning season — battles, showcases, workshops.">
+<meta property="og:description" content="Sự kiện quay bút lớn nhất năm của Việt Nam — lần thứ sáu. XOAY Vietnam × VNPS.">
 <meta property="og:image" content="assets/xoay-2027-cover.jpg">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -185,20 +185,6 @@ section{position:relative}
 }
 @media (max-width:560px){.bento{grid-template-columns:1fr}.card.feature,.card.tall,.card.third{grid-column:span 1}}
 
-/* timeline */
-.timeline{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:step}
-.timeline li{position:relative;padding:28px 24px 26px;border-radius:var(--r-md);background:var(--surface);border:1px solid var(--line)}
-.timeline li::before{counter-increment:step;content:"0" counter(step);font-family:var(--mono);font-size:12px;color:var(--ink-2)}
-.timeline .when{display:block;margin:28px 0 6px;font-size:26px;font-weight:700;letter-spacing:-.03em}
-.timeline h4{margin:0 0 6px;font-size:17px;font-weight:600}
-.timeline p{margin:0;color:var(--ink-2);font-size:15px}
-.timeline li.now{background:var(--ink);color:var(--bg);border-color:transparent}
-.timeline li.now::before,.timeline li.now p{color:color-mix(in srgb,var(--bg) 70%,transparent)}
-.timeline li.now .pill{position:absolute;top:22px;right:20px;padding:4px 10px;border-radius:999px;background:var(--cyan);color:var(--abyss);font-family:var(--mono);font-size:11px;letter-spacing:.08em}
-.track{height:2px;margin:0 0 16px;border-radius:2px;background:linear-gradient(90deg,var(--royal),var(--cyan) 30%,var(--line) 30%)}
-@media (max-width:900px){.timeline{grid-template-columns:1fr 1fr}}
-@media (max-width:520px){.timeline{grid-template-columns:1fr}}
-
 /* CTA */
 .cta{margin:0 var(--gutter) var(--gutter);border-radius:clamp(24px,3vw,40px);overflow:hidden;isolation:isolate;position:relative;
   background:var(--grad-field);color:var(--ice);padding:clamp(56px,9vw,120px) 0}
@@ -228,6 +214,53 @@ footer a{text-decoration:none}
 footer a:hover{color:var(--ink)}
 .theme-toggle{background:var(--chip);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;font:inherit;font-size:13px}
 
+/* hero facts */
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px;padding:0}
+.facts div{padding:10px 14px;border-radius:14px;background:rgba(233,246,255,.1);border:1px solid rgba(233,246,255,.2);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.facts dt{font-size:10.5px;color:rgba(233,246,255,.65);margin-bottom:2px}
+.facts dd{margin:0;font-weight:600;font-size:15px}
+.about-copy{margin:32px 0 0;max-width:62ch;color:var(--ink-2);font-size:clamp(16px,1.4vw,19px)}
+.about-copy strong{color:var(--ink);font-weight:600}
+
+/* history */
+.history{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.history li:first-child{grid-column:span 2;grid-row:span 2}
+.history a{display:flex;flex-direction:column;height:100%;text-decoration:none;border-radius:var(--r-lg);overflow:hidden;
+  background:var(--surface);border:1px solid var(--line);transition:transform .4s cubic-bezier(.2,.7,.2,1), box-shadow .4s}
+.history a:hover{transform:translateY(-4px);box-shadow:0 30px 60px -30px rgba(4,38,90,.35)}
+.history figure{margin:0;aspect-ratio:16/10;overflow:hidden;background:var(--chip)}
+.history li:first-child figure{aspect-ratio:auto;flex:1;min-height:320px}
+.history img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.history a:hover img{transform:scale(1.04)}
+.h-body{padding:20px 22px 22px}
+.h-year{font-family:var(--mono);font-size:12px;letter-spacing:.08em;padding:4px 10px;border-radius:999px;background:var(--chip);color:var(--ink-2)}
+.history li:first-child .h-year{background:linear-gradient(100deg,var(--royal),var(--cyan));color:var(--ice)}
+.h-body h3{margin:12px 0 4px;font-size:clamp(22px,2.2vw,30px);letter-spacing:-.025em;font-weight:700;line-height:1.1}
+.history li:first-child h3{font-size:clamp(30px,3.4vw,44px)}
+.h-meta{margin:0;color:var(--ink-2);font-size:12px}
+.h-body p:not(.h-meta){margin:10px 0 0;color:var(--ink-2);max-width:48ch}
+@media (max-width:900px){.history{grid-template-columns:1fr 1fr}.history li:first-child{grid-row:auto}.history li:first-child figure{aspect-ratio:16/10;min-height:0}}
+@media (max-width:560px){.history{grid-template-columns:1fr}.history li:first-child{grid-column:auto}}
+
+/* champions */
+.champs{border-top:1px solid var(--line)}
+.c-row{display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}
+.c-year{font-size:clamp(28px,3vw,40px);font-weight:700;letter-spacing:-.04em;line-height:1}
+.c-year small{display:block;margin-top:6px;font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
+.podium{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px;counter-reset:rank}
+.podium li{counter-increment:rank;display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:999px;background:var(--chip);border:1px solid var(--line);font-weight:600}
+.podium li::before{content:counter(rank);display:grid;place-items:center;width:26px;height:26px;border-radius:50%;font-family:var(--mono);font-size:12px;background:var(--surface);color:var(--ink-2);border:1px solid var(--line)}
+.podium li.p1{background:var(--grad-field);color:var(--ice);border-color:transparent;font-size:17px;padding-right:20px}
+.podium li.p1::before{content:"1";background:var(--ice);color:var(--abyss);border:0}
+.podium a{text-decoration:none}
+.podium a:hover{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:640px){.c-row{grid-template-columns:1fr;gap:12px}}
+
+.card.half{grid-column:span 3}
+@media (max-width:900px){.card.half{grid-column:span 1}}
+@media (max-width:560px){.card.half{grid-column:span 1}}
+
 /* reveal */
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
@@ -250,12 +283,13 @@ footer a:hover{color:var(--ink)}
     </a>
     <nav aria-label="Chính">
       <ul>
-        <li><a href="#about">Tinh thần</a></li>
-        <li><a href="#program">Chương trình</a></li>
-        <li><a href="#season">Lịch mùa giải</a></li>
+        <li><a href="#about">Về XOAY</a></li>
+        <li><a href="#history">Hành trình</a></li>
+        <li><a href="#champions">Bảng vàng</a></li>
+        <li><a href="#program">XOAY 2027</a></li>
       </ul>
     </nav>
-    <a class="btn btn-ice" href="#join">Đăng ký
+    <a class="btn btn-ice" href="#join">Nhận tin
       <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a>
   </div>
@@ -272,21 +306,26 @@ footer a:hover{color:var(--ink)}
 
   <div class="wrap hero-inner">
     <div>
-      <span class="eyebrow mono">Mùa giải xoay bút Việt Nam</span>
+      <span class="eyebrow mono">Sự kiện quay bút lớn nhất năm của Việt Nam</span>
       <h1 id="hero-title">XOAY<span class="year">2027</span></h1>
-      <p class="lede">Một năm của <em>chuyển động</em>. Thi đấu, trình diễn và học hỏi — dành cho mọi người cầm bút và không ngừng xoay.</p>
+      <p class="lede">Lần thứ sáu. <em>Tương lai không hẹn, nhưng sẽ đến — XOAY cũng vậy.</em></p>
+      <dl class="facts">
+        <div><dt class="mono">Chủ đề</dt><dd>Sắp công bố</dd></div>
+        <div><dt class="mono">Thời gian</dt><dd>Sắp công bố</dd></div>
+        <div><dt class="mono">Địa điểm</dt><dd>Sắp công bố</dd></div>
+      </dl>
       <div class="ctas">
-        <a class="btn btn-ice" href="#join">Giữ chỗ cho mùa 2027
+        <a class="btn btn-ice" href="#join">Nhận tin mở đăng ký
           <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
-        <a class="btn btn-ghost" href="#program">Xem chương trình</a>
+        <a class="btn btn-ghost" href="#history">Hành trình 2022 → 2026</a>
       </div>
     </div>
 
     <div class="mark-stage">
       <svg class="spin-label" viewBox="0 0 300 300" aria-hidden="true">
         <defs><path id="circ" d="M150,150 m-138,0 a138,138 0 1,1 276,0 a138,138 0 1,1 -276,0"/></defs>
-        <text><textPath href="#circ">Xoay · Spin · Turn · Return · Xoay · Spin · Turn · Return ·</textPath></text>
+        <text><textPath href="#circ">Workshop · Reflection · Dedication · Pen Story · Connection · 2027 ·</textPath></text>
       </svg>
       <img class="mark" src="assets/xoay-mark.webp" alt="Biểu tượng XOAY: bốn chữ X, O, A, Y xoay quanh một tâm" width="900" height="900" fetchpriority="high">
     </div>
@@ -294,21 +333,21 @@ footer a:hover{color:var(--ink)}
 
   <div class="hero-meta">
     <div class="wrap mono">
-      <span>Việt Nam · 2027</span>
+      <span>XOAY Vietnam × VNPS</span>
       <span>Cuộn xuống ↓</span>
     </div>
   </div>
 </section>
 
-<!-- MANIFESTO -->
-<section class="manifesto" id="about" aria-label="Tinh thần">
+<!-- ABOUT -->
+<section class="manifesto" id="about" aria-label="Về XOAY">
   <div class="wrap">
-    <span class="eyebrow mono reveal">Tinh thần · Manifesto</span>
+    <span class="eyebrow mono reveal">Về XOAY</span>
     <blockquote class="reveal" style="margin-top:24px">
-      <span class="soft">Cây bút đứng yên là công cụ.</span>
-      Cây bút xoay là <span class="hl">một cách tồn tại</span> — lặp lại, mà không bao giờ giống nhau.
+      <span class="soft">Mỗi năm một chủ đề.</span>
+      Mỗi năm một lần <span class="hl">cả cộng đồng quay bút</span> gặp nhau.
     </blockquote>
-    <div class="sign mono reveal"><span>— XOAY 2027</span></div>
+    <p class="about-copy reveal">XOAY là sự kiện quay bút thường niên do <strong>XOAY Vietnam</strong> tổ chức cùng <strong>VNPS — Viet Nam Pen Spinning</strong>. Bắt đầu từ một buổi workshop năm 2022, XOAY đã đi qua năm mùa, hai thành phố, và trở thành nơi người quay bút Việt Nam — từ người mới cầm bút đến những spinner lâu năm — cùng học, cùng thi đấu và cùng kết nối.</p>
   </div>
 </section>
 
@@ -316,105 +355,190 @@ footer a:hover{color:var(--ink)}
 <section aria-label="Con số">
   <div class="wrap">
     <div class="stats reveal">
-      <div><b>04</b><span>Giai đoạn trong năm</span></div>
-      <div><b>03</b><span>Hạng mục thi đấu</span></div>
-      <div><b>01</b><span>Đêm chung kết</span></div>
-      <div><b>∞</b><span>Vòng xoay</span></div>
+      <div><b>05</b><span>Mùa XOAY · 2022–2026</span></div>
+      <div><b>06</b><span>Sự kiện đã tổ chức</span></div>
+      <div><b>02</b><span>Thành phố · TP.HCM, Hà Nội</span></div>
+      <div><b>10K+</b><span>Thành viên cộng đồng VNPS</span></div>
     </div>
   </div>
 </section>
 
-<!-- PROGRAM -->
-<section class="sec" id="program" aria-labelledby="program-title">
+<!-- HISTORY -->
+<section class="sec" id="history" aria-labelledby="history-title">
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <span class="eyebrow mono reveal">Chương trình</span>
-        <h2 id="program-title" class="reveal">Bốn cách<br>để xoay cùng nhau.</h2>
+        <span class="eyebrow mono reveal">Hành trình</span>
+        <h2 id="history-title" class="reveal">Năm mùa,<br>một vòng xoay.</h2>
       </div>
-      <p class="reveal">XOAY 2027 gom cộng đồng xoay bút vào một mùa giải liền mạch — từ video gửi online đến sân khấu trực tiếp — để mỗi người đều có chỗ, dù mới cầm bút hay đã xoay mười năm.</p>
+      <p class="reveal">Từ "Workshop" đến "Connection" — mỗi mùa XOAY mang một chủ đề riêng, và mỗi năm lại đông hơn một chút.</p>
+    </div>
+
+    <ol class="history">
+      <li class="reveal">
+        <a href="https://vnps.info/su-kien/xoay-2026" target="_blank" rel="noopener">
+          <figure><img src="assets/history/xoay-2026.webp" alt="Ảnh tập thể XOAY 2026 Connection" loading="lazy" width="900" height="600"></figure>
+          <div class="h-body">
+            <span class="h-year">2026</span>
+            <h3>“Connection”</h3>
+            <p class="h-meta mono">23.08.2026 · Parc Mall, TP.HCM</p>
+            <p>Lần thứ năm. Chủ đề <em>Retrofuturism — Vị lai hoài cổ</em>: sợi dây nối quá khứ và tương lai của quay bút Việt.</p>
+          </div>
+        </a>
+      </li>
+      <li class="reveal">
+        <a href="https://vnps.info/su-kien/xoay-2025" target="_blank" rel="noopener">
+          <figure><img src="assets/history/xoay-2025.webp" alt="Ảnh tập thể XOAY 2025 Pen Story" loading="lazy" width="900" height="418"></figure>
+          <div class="h-body">
+            <span class="h-year">2025</span>
+            <h3>“Pen Story”</h3>
+            <p class="h-meta mono">28.12.2025 · TP.HCM</p>
+          </div>
+        </a>
+      </li>
+      <li class="reveal">
+        <a href="https://vnps.info/su-kien/xoay-2024" target="_blank" rel="noopener">
+          <figure><img src="assets/history/xoay-2024.webp" alt="Ảnh tập thể XOAY 2024 Dedication" loading="lazy" width="900" height="408"></figure>
+          <div class="h-body">
+            <span class="h-year">2024</span>
+            <h3>“Dedication”</h3>
+            <p class="h-meta mono">21.07.2024 · TP.HCM</p>
+          </div>
+        </a>
+      </li>
+      <li class="reveal">
+        <a href="https://vnps.info/su-kien/xoay-2023-hn" target="_blank" rel="noopener">
+          <figure><img src="assets/history/xoay-2023-hn.webp" alt="Ảnh tập thể XOAY 2023 Reflection tại Hà Nội" loading="lazy" width="900" height="525"></figure>
+          <div class="h-body">
+            <span class="h-year">2023 · HN</span>
+            <h3>“Reflection”</h3>
+            <p class="h-meta mono">30.06.2023 · Hà Nội</p>
+          </div>
+        </a>
+      </li>
+      <li class="reveal">
+        <a href="https://vnps.info/su-kien/xoay-2023-hcm" target="_blank" rel="noopener">
+          <figure><img src="assets/history/xoay-2023-hcm.webp" alt="Ảnh tập thể XOAY 2023 Reflection tại TP.HCM" loading="lazy" width="900" height="562"></figure>
+          <div class="h-body">
+            <span class="h-year">2023 · HCM</span>
+            <h3>“Reflection”</h3>
+            <p class="h-meta mono">09.06.2023 · TP.HCM</p>
+          </div>
+        </a>
+      </li>
+      <li class="reveal">
+        <a href="https://vnps.info/su-kien/xoay-2022" target="_blank" rel="noopener">
+          <figure><img src="assets/history/xoay-2022.webp" alt="Ảnh tập thể XOAY 2022 Workshop" loading="lazy" width="900" height="550"></figure>
+          <div class="h-body">
+            <span class="h-year">2022</span>
+            <h3>“Workshop”</h3>
+            <p class="h-meta mono">16.07.2022 · TP.HCM</p>
+          </div>
+        </a>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- CHAMPIONS -->
+<section class="sec" id="champions" aria-labelledby="champions-title" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow mono reveal">Bảng vàng · XOAY Battle</span>
+        <h2 id="champions-title" class="reveal">Những người<br>đã xoay đến cuối.</h2>
+      </div>
+      <p class="reveal">Kết quả XOAY Battle qua từng mùa. Bấm vào tên để xem hồ sơ thành viên trên VNPS.</p>
+    </div>
+
+    <div class="champs reveal">
+      <div class="c-row">
+        <span class="c-year">2026<small>Connection</small></span>
+        <ol class="podium">
+          <li class="p1"><a href="https://vnps.info/thanh-vien/tuanz" target="_blank" rel="noopener">Tuanz</a></li>
+          <li><a href="https://vnps.info/thanh-vien/miuk" target="_blank" rel="noopener">Miuk</a></li>
+          <li><a href="https://vnps.info/thanh-vien/kingston" target="_blank" rel="noopener">Kingston</a></li>
+          <li><a href="https://vnps.info/thanh-vien/hilda" target="_blank" rel="noopener">Hilda</a></li>
+        </ol>
+      </div>
+      <div class="c-row">
+        <span class="c-year">2025<small>Pen Story</small></span>
+        <ol class="podium">
+          <li class="p1"><a href="https://vnps.info/thanh-vien/leekai" target="_blank" rel="noopener">LeeKai</a></li>
+          <li><a href="https://vnps.info/thanh-vien/punple" target="_blank" rel="noopener">Punple</a></li>
+        </ol>
+      </div>
+      <div class="c-row">
+        <span class="c-year">2024<small>Dedication</small></span>
+        <ol class="podium">
+          <li class="p1"><a href="https://vnps.info/thanh-vien/kuik" target="_blank" rel="noopener">Kuik</a></li>
+          <li><a href="https://vnps.info/thanh-vien/khoa" target="_blank" rel="noopener">Khoa</a></li>
+          <li><a href="https://vnps.info/thanh-vien/san" target="_blank" rel="noopener">San</a></li>
+          <li><span>Vision</span></li>
+        </ol>
+      </div>
+      <div class="c-row">
+        <span class="c-year">2023<small>Reflection</small></span>
+        <ol class="podium">
+          <li class="p1"><a href="https://vnps.info/thanh-vien/miuk" target="_blank" rel="noopener">Miuk</a></li>
+          <li><a href="https://vnps.info/thanh-vien/aurora" target="_blank" rel="noopener">Aurora</a></li>
+        </ol>
+      </div>
+      <div class="c-row">
+        <span class="c-year">2022<small>Workshop</small></span>
+        <ol class="podium">
+          <li class="p1"><a href="https://vnps.info/thanh-vien/lunar" target="_blank" rel="noopener">Lunar</a></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2027 -->
+<section class="sec" id="program" aria-labelledby="program-title" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow mono reveal">XOAY 2027 · Lần thứ 6</span>
+        <h2 id="program-title" class="reveal">Vòng tiếp theo<br>đang bắt đầu.</h2>
+      </div>
+      <p class="reveal">Chủ đề, thời gian và địa điểm của XOAY 2027 sẽ được công bố trên các kênh chính thức. Những gì làm nên XOAY thì vẫn ở đó.</p>
     </div>
 
     <div class="bento">
       <article class="card feature reveal">
-        <span class="tag mono">Hạng mục chính</span>
+        <span class="tag mono">Thi đấu</span>
         <img class="ghost" src="assets/xoay-mark.webp" alt="" aria-hidden="true" loading="lazy">
         <div class="body">
-          <h3>Battle</h3>
-          <p>Đối đầu một chọi một theo nhánh đấu loại. Kỹ thuật, độ sạch, sáng tạo và phong cách — chấm bởi hội đồng giám khảo.</p>
+          <h3>XOAY Battle</h3>
+          <p>Sân khấu đối đầu của mùa giải. Năm mùa, năm nhà vô địch — ai sẽ là cái tên thứ sáu?</p>
         </div>
       </article>
 
       <article class="card tall reveal">
         <div class="glyph" aria-hidden="true">O</div>
         <div>
-          <h3>Showcase</h3>
-          <p>Một video, một cá tính. Hạng mục dành cho tác phẩm xoay bút có dựng hình, nhạc và ý tưởng.</p>
+          <h3>Workshop</h3>
+          <p>Nơi XOAY bắt đầu từ 2022: học trick, sửa form, cùng nhau tiến bộ — cho mọi trình độ.</p>
         </div>
       </article>
 
-      <article class="card third reveal">
+      <article class="card half reveal">
         <div class="glyph" aria-hidden="true">A</div>
         <div>
-          <h3>Workshop</h3>
-          <p>Lớp học theo trình độ — từ trick nền tảng đến combo nâng cao — cùng các spinner kỳ cựu.</p>
+          <h3>Chủ đề của năm</h3>
+          <p>Reflection, Dedication, Pen Story, Connection — mỗi mùa là một câu chuyện được kể bằng cây bút.</p>
         </div>
       </article>
 
-      <article class="card third reveal">
+      <article class="card half reveal">
         <div class="glyph" aria-hidden="true">Y</div>
         <div>
-          <h3>Mod Lab</h3>
-          <p>Không gian chế tạo và thử nghiệm bút mod: cân bằng, trọng lượng, vật liệu.</p>
-        </div>
-      </article>
-
-      <article class="card third reveal">
-        <div class="glyph" aria-hidden="true">X</div>
-        <div>
-          <h3>Gặp gỡ</h3>
-          <p>Meetup theo thành phố suốt mùa giải — nơi cộng đồng gặp nhau ngoài màn hình.</p>
+          <h3>Kết nối</h3>
+          <p>Gặp gỡ, giao lưu và chụp tấm ảnh tập thể mỗi năm một đông hơn của cộng đồng VNPS.</p>
         </div>
       </article>
     </div>
-  </div>
-</section>
-
-<!-- SEASON -->
-<section class="sec" id="season" aria-labelledby="season-title" style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head">
-      <div>
-        <span class="eyebrow mono reveal">Lịch mùa giải</span>
-        <h2 id="season-title" class="reveal">Một năm,<br>một vòng tròn.</h2>
-      </div>
-      <p class="reveal">Mùa giải chạy theo quý. Ngày cụ thể và địa điểm sẽ được công bố trên kênh chính thức của XOAY.</p>
-    </div>
-
-    <div class="track reveal" aria-hidden="true"></div>
-    <ol class="timeline">
-      <li class="now reveal">
-        <span class="pill">Sắp mở</span>
-        <span class="when">Q1</span>
-        <h4>Mở đăng ký</h4>
-        <p>Nhận hồ sơ và video vòng loại cho mọi hạng mục.</p>
-      </li>
-      <li class="reveal">
-        <span class="when">Q2</span>
-        <h4>Vòng loại online</h4>
-        <p>Chấm video, công bố danh sách vào vòng trong.</p>
-      </li>
-      <li class="reveal">
-        <span class="when">Q3</span>
-        <h4>Tour thành phố</h4>
-        <p>Workshop, meetup và battle khu vực.</p>
-      </li>
-      <li class="reveal">
-        <span class="when">Q4</span>
-        <h4>Chung kết</h4>
-        <p>Đêm trình diễn và trao giải XOAY 2027.</p>
-      </li>
-    </ol>
   </div>
 </section>
 
@@ -426,9 +550,9 @@ footer a:hover{color:var(--ink)}
   <div class="grain" aria-hidden="true"></div>
   <div class="wrap cta-inner">
     <div>
-      <span class="eyebrow mono">Giữ chỗ</span>
-      <h2 id="join-title">Sẵn sàng<br>để xoay?</h2>
-      <p>Để lại email — bạn sẽ là người đầu tiên nhận thông báo mở đăng ký, lịch tour và vé đêm chung kết.</p>
+      <span class="eyebrow mono">Nhận tin</span>
+      <h2 id="join-title">Hẹn gặp<br>ở XOAY 2027.</h2>
+      <p>Để lại email — bạn sẽ là người đầu tiên biết chủ đề, ngày tổ chức và thời điểm mở đăng ký XOAY 2027.</p>
     </div>
     <form class="form" id="joinForm" novalidate style="position:relative">
       <div>
@@ -440,13 +564,13 @@ footer a:hover{color:var(--ink)}
         <input id="email" name="email" type="email" autocomplete="email" placeholder="ban@email.com" required>
       </div>
       <div>
-        <label for="role">Bạn tham gia với vai trò</label>
+        <label for="role">Bạn quan tâm với vai trò</label>
         <select id="role" name="role">
-          <option>Thí sinh Battle</option>
-          <option>Thí sinh Showcase</option>
+          <option>Người tham dự</option>
+          <option>Thí sinh XOAY Battle</option>
           <option>Học viên Workshop</option>
-          <option>Khán giả / Cộng đồng</option>
           <option>Nhà tài trợ / Đối tác</option>
+          <option>Truyền thông / Báo chí</option>
         </select>
       </div>
       <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
@@ -464,16 +588,16 @@ footer a:hover{color:var(--ink)}
   <div class="wrap">
     <a class="brand" href="#top" style="color:var(--ink)">
       <img src="assets/xoay-mark.webp" alt="" width="28" height="28" style="filter:drop-shadow(0 2px 4px rgba(4,38,90,.5))">
-      <span>XOAY 2027</span>
+      <span>XOAY Vietnam</span>
     </a>
-    <nav aria-label="Chân trang">
-      <a href="#about">Tinh thần</a>
-      <a href="#program">Chương trình</a>
-      <a href="#season">Lịch</a>
-      <a href="#join">Đăng ký</a>
+    <nav aria-label="Kênh chính thức">
+      <a href="https://www.facebook.com/xoayviet" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://x.com/XOAYVietnam" target="_blank" rel="noopener">X</a>
+      <a href="https://www.facebook.com/groups/vietnampenspinning" target="_blank" rel="noopener">Nhóm VNPS</a>
+      <a href="https://vnps.info" target="_blank" rel="noopener">vnps.info</a>
     </nav>
     <div style="display:flex;gap:16px;align-items:center">
-      <span class="mono">© 2027 XOAY</span>
+      <span class="mono">© 2022–2027 XOAY Vietnam</span>
       <button class="theme-toggle" id="themeToggle" type="button" aria-label="Đổi giao diện sáng/tối">◐ Giao diện</button>
     </div>
   </div>
