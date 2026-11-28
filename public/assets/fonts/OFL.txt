@@ -1,4 +1,6 @@
-PS Hội (PS Hoi Display Bold, v1.000) — part of the Young Typeface collection.
+Fonts from the Young Typeface collection:
+- PS Hội (PS Hoi Display Bold, v1.000) — ps-hoi-display-bold.woff2
+- Young Regular (v1.001) — young-regular.woff2
 Copyright © 2026 by Lê Phước Sang (https://www.behance.net/phcsang3).
 The designer's README states the Young Typeface collection is free for personal and commercial use.
 Converted to WOFF2 for web use, unmodified otherwise.

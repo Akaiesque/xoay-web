@@ -6,7 +6,7 @@
 <title>XOAY 2027 “Hoà Mình”</title>
 <meta name="description" content="XOAY 2027 “Hoà Mình” (Immersion) — lần thứ sáu của sự kiện xoay bút lớn nhất năm tại Việt Nam, do XOAY Vietnam và VNPS tổ chức. Workshop, XOAY Battle và cộng đồng xoay bút Việt.">
 <meta name="theme-color" content="#0a3f86">
-<meta property="og:title" content="XOAY 2027 “Hoà Mình” · Immersion">
+<meta property="og:title" content="XOAY 2027 “Hoà Mình” — Immersion">
 <meta property="og:description" content="Sự kiện xoay bút lớn nhất năm của Việt Nam — lần thứ sáu, chủ đề “Hoà Mình” (Immersion). XOAY Vietnam × VNPS.">
 <meta property="og:image" content="assets/xoay-2027-cover.jpg">
 <meta property="og:type" content="website">
@@ -14,11 +14,10 @@
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/ps-hoi-display-bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap&subset=vietnamese" rel="stylesheet">
+<link rel="preload" href="assets/fonts/young-regular.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"PS Hoi Display";src:url("assets/fonts/ps-hoi-display-bold.woff2") format("woff2");font-weight:700 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Young";src:url("assets/fonts/young-regular.woff2") format("woff2");font-weight:300 600;font-style:normal;font-display:swap}
 /* ───────────── XOAY 2027 · tokens (sampled from brand kit) ───────────── */
 :root{
   --abyss:#04265a;      /* deepest corner */
@@ -46,9 +45,9 @@
     linear-gradient(125deg, var(--navy) 0%, var(--royal) 45%, var(--teal) 75%, var(--cyan) 100%);
   --grad-glyph: linear-gradient(160deg, var(--lilac) 0%, var(--ice) 45%, var(--mint) 100%);
 
-  --font: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
-  --display: "PS Hoi Display", "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif; /* PS Hội — Young Typeface collection, © Lê Phước Sang, SIL OFL 1.1 */
-  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --font: "Young", ui-sans-serif, system-ui, sans-serif; /* Young Regular — Young Typeface, © Lê Phước Sang, SIL OFL 1.1 */
+  --display: "PS Hoi Display", "Young", ui-sans-serif, system-ui, sans-serif; /* PS Hội — Young Typeface collection, © Lê Phước Sang, SIL OFL 1.1 */
+  --mono: var(--font);
   --r-lg: 28px; --r-md: 18px; --r-sm: 10px;
   --gutter: clamp(16px, 4vw, 48px);
   --max: 1240px;
@@ -68,11 +67,12 @@
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.55;
-  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;font-synthesis:none}
+strong,b,em{font-weight:400;font-style:normal}
 img{max-width:100%;display:block}
 a{color:inherit}
 .wrap{width:100%;max-width:var(--max);margin-inline:auto;padding-inline:var(--gutter)}
-.mono{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--ink-2)}
 .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 4px color-mix(in srgb,var(--cyan) 25%,transparent)}
 :focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
@@ -92,12 +92,12 @@ a{color:inherit}
 @media (max-width:1300px){.nav .bar{margin-inline:var(--gutter)}}
 .brand{font-family:var(--display);display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;letter-spacing:.04em}
 .brand img{width:30px;height:30px}
-.brand small{font-family:var(--mono);font-weight:500;font-size:11px;opacity:.7;letter-spacing:.1em}
+.brand small{font-family:var(--mono);font-weight:400;font-size:11px;opacity:.7;letter-spacing:.1em}
 .nav ul{display:flex;gap:4px;margin:0;padding:0;list-style:none}
 .nav ul a{display:block;padding:8px 14px;border-radius:999px;text-decoration:none;font-size:14px;opacity:.85}
 .nav ul a:hover{opacity:1;background:rgba(233,246,255,.1)}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border-radius:999px;font-weight:600;font-size:15px;
-  font-family:inherit;text-decoration:none;border:0;cursor:pointer;transition:transform .2s, box-shadow .2s, background .2s}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border-radius:999px;font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.03em;
+  text-decoration:none;border:0;cursor:pointer;transition:transform .2s, box-shadow .2s, background .2s}
 .btn:hover{transform:translateY(-1px)}
 .btn-ice{background:var(--ice);color:var(--abyss);box-shadow:0 8px 24px -8px rgba(0,30,80,.5)}
 .btn-ghost{background:rgba(233,246,255,.1);color:var(--ice);border:1px solid rgba(233,246,255,.3)}
@@ -116,7 +116,7 @@ a{color:inherit}
 .hero h1 .year{display:block;background:var(--grad-glyph);-webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 6px 14px rgba(0,20,60,.35))}
 .hero .lede{font-size:clamp(17px,1.6vw,20px);max-width:34ch;color:rgba(233,246,255,.86);margin:0 0 32px}
-.hero .lede em{font-style:normal;color:var(--ice);font-weight:600}
+.hero .lede em{color:var(--ice)}
 .hero .eyebrow{color:rgba(233,246,255,.8)}
 .hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
 .mark-stage{position:relative;aspect-ratio:1;width:min(100%,560px);justify-self:center}
@@ -226,15 +226,15 @@ footer a:hover{color:var(--ink)}
 .hero h1{margin-bottom:10px}
 .theme{font-family:var(--display);margin:0 0 22px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;font-size:clamp(26px,3.2vw,42px);font-weight:600;letter-spacing:-.025em;line-height:1.1;color:var(--ice)}
 .theme .mono{font-size:12px;letter-spacing:.24em;padding:6px 12px;border-radius:999px;border:1px solid rgba(233,246,255,.35);color:rgba(233,246,255,.85);align-self:center}
-#program .sec-head p strong{color:var(--ink);font-weight:600}
+#program .sec-head p strong{color:var(--ink)}
 /* hero facts */
 .facts{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px;padding:0}
 .facts div{padding:10px 14px;border-radius:14px;background:rgba(233,246,255,.1);border:1px solid rgba(233,246,255,.2);
   backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .facts dt{font-size:10.5px;color:rgba(233,246,255,.65);margin-bottom:2px}
-.facts dd{margin:0;font-weight:600;font-size:15px}
+.facts dd{margin:0;font-family:var(--display);font-weight:700;font-size:16px;letter-spacing:.02em}
 .about-copy{margin:32px 0 0;max-width:62ch;color:var(--ink-2);font-size:clamp(16px,1.4vw,19px)}
-.about-copy strong{color:var(--ink);font-weight:600}
+.about-copy strong{color:var(--ink)}
 
 /* history */
 .history{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
@@ -253,6 +253,7 @@ footer a:hover{color:var(--ink)}
 .history li:first-child h3{font-size:clamp(30px,3.4vw,44px)}
 .h-meta{margin:0;color:var(--ink-2);font-size:12px}
 .h-body p:not(.h-meta){margin:10px 0 0;color:var(--ink-2);max-width:48ch}
+.h-body p em{color:var(--ink)}
 @media (max-width:900px){.history{grid-template-columns:1fr 1fr}.history li:first-child{grid-row:auto}.history li:first-child figure{aspect-ratio:16/10;min-height:0}}
 @media (max-width:560px){.history{grid-template-columns:1fr}.history li:first-child{grid-column:auto}}
 
@@ -262,7 +263,7 @@ footer a:hover{color:var(--ink)}
 .c-year{font-family:var(--display);font-size:clamp(28px,3vw,40px);font-weight:700;letter-spacing:-.04em;line-height:1}
 .c-year small{display:block;margin-top:6px;font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
 .podium{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px;counter-reset:rank}
-.podium li{counter-increment:rank;display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:999px;background:var(--chip);border:1px solid var(--line);font-weight:600}
+.podium li{counter-increment:rank;display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:999px;background:var(--chip);border:1px solid var(--line);font-family:var(--display);font-weight:700;letter-spacing:.03em}
 .podium li::before{content:counter(rank);display:grid;place-items:center;width:26px;height:26px;border-radius:50%;font-family:var(--mono);font-size:12px;background:var(--surface);color:var(--ink-2);border:1px solid var(--line)}
 .podium li.p1{background:var(--grad-field);color:var(--ice);border-color:transparent;font-size:17px;padding-right:20px}
 .podium li.p1::before{content:"1";background:var(--ice);color:var(--abyss);border:0}
@@ -324,7 +325,7 @@ footer a:hover{color:var(--ink)}
       <p class="theme">“Hoà Mình”<span class="mono">Immersion</span></p>
       <p class="lede">Lần thứ sáu. <em>Tương lai không hẹn, nhưng sẽ đến — XOAY cũng vậy.</em></p>
       <dl class="facts">
-        <div><dt class="mono">Chủ đề</dt><dd>Hoà Mình · Immersion</dd></div>
+        <div><dt class="mono">Chủ đề</dt><dd>Hoà Mình — Immersion</dd></div>
         <div><dt class="mono">Thời gian</dt><dd>Sắp công bố</dd></div>
         <div><dt class="mono">Địa điểm</dt><dd>Sắp công bố</dd></div>
       </dl>
@@ -332,14 +333,14 @@ footer a:hover{color:var(--ink)}
         <a class="btn btn-ice" href="#join">Nhận tin mở đăng ký
           <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
-        <a class="btn btn-ghost" href="#history">Hành trình 2022 → 2026</a>
+        <a class="btn btn-ghost" href="#history">Hành trình 2022–2026</a>
       </div>
     </div>
 
     <div class="mark-stage">
       <svg class="spin-label" viewBox="0 0 300 300" aria-hidden="true">
         <defs><path id="circ" d="M150,150 m-138,0 a138,138 0 1,1 276,0 a138,138 0 1,1 -276,0"/></defs>
-        <text><textPath href="#circ">Workshop · Reflection · Dedication · Pen Story · Connection · Immersion ·</textPath></text>
+        <text><textPath href="#circ">Workshop / Reflection / Dedication / Pen Story / Connection / Immersion /</textPath></text>
       </svg>
       <img class="mark" src="assets/xoay-mark.webp" alt="Biểu tượng XOAY: bốn chữ X, O, A, Y xoay quanh một tâm" width="900" height="900" fetchpriority="high">
     </div>
@@ -348,7 +349,7 @@ footer a:hover{color:var(--ink)}
   <div class="hero-meta">
     <div class="wrap mono">
       <span>XOAY Vietnam × VNPS</span>
-      <span>Cuộn xuống ↓</span>
+      <span>Cuộn xuống</span>
     </div>
   </div>
 </section>
@@ -369,9 +370,9 @@ footer a:hover{color:var(--ink)}
 <section aria-label="Con số">
   <div class="wrap">
     <div class="stats reveal">
-      <div><b>05</b><span>Mùa XOAY · 2022–2026</span></div>
+      <div><b>05</b><span>Mùa XOAY, 2022–2026</span></div>
       <div><b>06</b><span>Sự kiện đã tổ chức</span></div>
-      <div><b>02</b><span>Thành phố · TP.HCM, Hà Nội</span></div>
+      <div><b>02</b><span>Thành phố: TP.HCM, Hà Nội</span></div>
       <div><b>10K+</b><span>Thành viên cộng đồng VNPS</span></div>
     </div>
   </div>
@@ -395,7 +396,7 @@ footer a:hover{color:var(--ink)}
           <div class="h-body">
             <span class="h-year">2026</span>
             <h3>“Connection”</h3>
-            <p class="h-meta mono">23.08.2026 · Parc Mall, TP.HCM</p>
+            <p class="h-meta mono">23.08.2026 / Parc Mall, TP.HCM</p>
             <p>Lần thứ năm. Chủ đề <em>Retrofuturism — Vị lai hoài cổ</em>: sợi dây nối quá khứ và tương lai của xoay bút Việt.</p>
           </div>
         </a>
@@ -406,7 +407,7 @@ footer a:hover{color:var(--ink)}
           <div class="h-body">
             <span class="h-year">2025</span>
             <h3>“Pen Story”</h3>
-            <p class="h-meta mono">28.12.2025 · TP.HCM</p>
+            <p class="h-meta mono">28.12.2025 / TP.HCM</p>
           </div>
         </a>
       </li>
@@ -416,7 +417,7 @@ footer a:hover{color:var(--ink)}
           <div class="h-body">
             <span class="h-year">2024</span>
             <h3>“Dedication”</h3>
-            <p class="h-meta mono">21.07.2024 · TP.HCM</p>
+            <p class="h-meta mono">21.07.2024 / TP.HCM</p>
           </div>
         </a>
       </li>
@@ -424,9 +425,9 @@ footer a:hover{color:var(--ink)}
         <a href="https://vnps.info/su-kien/xoay-2023-hn" target="_blank" rel="noopener">
           <figure><img src="assets/history/xoay-2023-hn.webp" alt="Ảnh tập thể XOAY 2023 Reflection tại Hà Nội" loading="lazy" width="900" height="525"></figure>
           <div class="h-body">
-            <span class="h-year">2023 · HN</span>
+            <span class="h-year">2023 / HN</span>
             <h3>“Reflection”</h3>
-            <p class="h-meta mono">30.06.2023 · Hà Nội</p>
+            <p class="h-meta mono">30.06.2023 / Hà Nội</p>
           </div>
         </a>
       </li>
@@ -434,9 +435,9 @@ footer a:hover{color:var(--ink)}
         <a href="https://vnps.info/su-kien/xoay-2023-hcm" target="_blank" rel="noopener">
           <figure><img src="assets/history/xoay-2023-hcm.webp" alt="Ảnh tập thể XOAY 2023 Reflection tại TP.HCM" loading="lazy" width="900" height="562"></figure>
           <div class="h-body">
-            <span class="h-year">2023 · HCM</span>
+            <span class="h-year">2023 / HCM</span>
             <h3>“Reflection”</h3>
-            <p class="h-meta mono">09.06.2023 · TP.HCM</p>
+            <p class="h-meta mono">09.06.2023 / TP.HCM</p>
           </div>
         </a>
       </li>
@@ -446,7 +447,7 @@ footer a:hover{color:var(--ink)}
           <div class="h-body">
             <span class="h-year">2022</span>
             <h3>“Workshop”</h3>
-            <p class="h-meta mono">16.07.2022 · TP.HCM</p>
+            <p class="h-meta mono">16.07.2022 / TP.HCM</p>
           </div>
         </a>
       </li>
@@ -459,7 +460,7 @@ footer a:hover{color:var(--ink)}
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <span class="eyebrow mono reveal">Bảng vàng · XOAY Battle</span>
+        <span class="eyebrow mono reveal">Bảng vàng / XOAY Battle</span>
         <h2 id="champions-title" class="reveal">Những người<br>đã xoay đến cuối.</h2>
       </div>
       <p class="reveal">Kết quả XOAY Battle qua từng mùa. Bấm vào tên để xem hồ sơ thành viên trên VNPS.</p>
@@ -513,7 +514,7 @@ footer a:hover{color:var(--ink)}
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <span class="eyebrow mono reveal">XOAY 2027 · Lần thứ 6</span>
+        <span class="eyebrow mono reveal">XOAY 2027 / Lần thứ 6</span>
         <h2 id="program-title" class="reveal">Lần thứ sáu,<br>“Hoà Mình”.</h2>
       </div>
       <p class="reveal">XOAY 2027 mang chủ đề <strong>“Hoà Mình” — Immersion</strong>. Thời gian và địa điểm sẽ được công bố trên các kênh chính thức của XOAY.</p>
@@ -611,8 +612,8 @@ footer a:hover{color:var(--ink)}
       <a href="https://vnps.info" target="_blank" rel="noopener">vnps.info</a>
     </nav>
     <div style="display:flex;gap:16px;align-items:center">
-      <span class="mono">© 2022–2027 XOAY Vietnam</span>
-      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Đổi giao diện sáng/tối">◐ Giao diện</button>
+      <span class="mono">XOAY Vietnam 2022–2027</span>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Đổi giao diện sáng/tối">Giao diện</button>
     </div>
   </div>
 </footer>
