@@ -275,6 +275,82 @@ footer a:hover{color:var(--ink)}
 @media (max-width:900px){.card.half{grid-column:span 1}}
 @media (max-width:560px){.card.half{grid-column:span 1}}
 
+/* ───────────── concept: Hoà Mình (pearl / ocean) ───────────── */
+.concept{position:relative;isolation:isolate;overflow:clip;margin:var(--gutter);border-radius:clamp(24px,3vw,40px);color:var(--ice);
+  padding:clamp(72px,10vw,140px) 0 clamp(64px,9vw,120px);
+  background:
+    radial-gradient(70% 40% at 50% 0%, rgba(111,218,250,.35) 0%, transparent 70%),
+    linear-gradient(180deg,#0866ba 0%,#04408a 18%,#032a63 45%,#021a42 72%,#010d26 100%)}
+.sea{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.ray{position:absolute;top:-10%;width:18%;height:75%;background:linear-gradient(180deg,rgba(233,246,255,.22),transparent 85%);
+  filter:blur(18px);transform-origin:top center;animation:sway 12s ease-in-out infinite alternate;mix-blend-mode:screen}
+.ray.r1{left:14%;transform:rotate(14deg)}
+.ray.r2{left:42%;width:12%;transform:rotate(4deg);animation-duration:15s;animation-delay:-4s}
+.ray.r3{left:68%;width:22%;transform:rotate(-10deg);animation-duration:18s;animation-delay:-8s}
+@keyframes sway{from{opacity:.55;translate:-2% 0}to{opacity:1;translate:3% 0}}
+.bubble{position:absolute;bottom:-20px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;
+  border:1px solid rgba(233,246,255,.55);background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.7),transparent 60%);
+  animation:rise var(--d) linear infinite;animation-delay:var(--delay,0s);opacity:.7}
+@keyframes rise{to{transform:translate(18px,-1600px)}}
+
+.concept-head{max-width:1040px}
+.concept-head .eyebrow{color:rgba(233,246,255,.8)}
+.concept-head h2{font-family:var(--display);margin:14px 0 20px;font-size:clamp(38px,5.6vw,80px);line-height:1.02;letter-spacing:-.01em;font-weight:700}
+.concept-head p{margin:0;font-size:clamp(17px,1.5vw,20px);color:rgba(233,246,255,.82);max-width:58ch}
+
+.concept-body{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,6vw,96px);margin-top:clamp(48px,7vw,96px);align-items:start}
+.pearl-stage{position:sticky;top:120px;display:grid;justify-items:center;gap:22px}
+.pearl-wrap{position:relative;width:min(100%,380px);aspect-ratio:1;display:grid;place-items:center}
+.pearl{--sc:calc(.2 + var(--stage) * .13);width:100%;aspect-ratio:1;border-radius:50%;position:relative;
+  transform:scale(var(--sc));transition:transform 1.1s cubic-bezier(.2,.7,.2,1);
+  background:
+    radial-gradient(circle at 33% 28%,rgba(255,255,255,.95) 0 5%,rgba(255,255,255,0) 20%),
+    radial-gradient(circle at 70% 78%,rgba(111,218,250,.55),transparent 48%),
+    radial-gradient(circle at 50% 50%,#f4f9ff 0%,#e6ecfa 55%,#c9d8f0 100%);
+  box-shadow:inset -18px -28px 60px rgba(4,38,90,.45),inset 12px 14px 34px rgba(255,255,255,.7),0 0 80px rgba(111,218,250,calc(var(--stage) * .09)),0 40px 70px -20px rgba(0,8,30,.7)}
+.pearl::after{content:"";position:absolute;inset:0;border-radius:50%;mix-blend-mode:soft-light;opacity:calc(.25 + var(--stage) * .12);
+  background:conic-gradient(from 0deg,#e6defa,#dcfaf1,#cdeeff,#f3e3ff,#dcfaf1,#e6defa);animation:spin 18s linear infinite}
+.nacre{position:absolute;inset:0;margin:auto;border-radius:50%;border:1px solid rgba(233,246,255,.28);opacity:0;scale:.6;
+  transition:opacity .9s ease, scale 1.1s cubic-bezier(.2,.7,.2,1)}
+.nacre{--p:calc((.2 + var(--stage) * .13) * 100%);transition:opacity .9s ease, scale 1.1s cubic-bezier(.2,.7,.2,1), width 1.1s cubic-bezier(.2,.7,.2,1), height 1.1s cubic-bezier(.2,.7,.2,1)}
+.nacre.n1{width:calc(var(--p) + 9%);height:calc(var(--p) + 9%)}.nacre.n2{width:calc(var(--p) + 17%);height:calc(var(--p) + 17%)}
+.nacre.n3{width:calc(var(--p) + 25%);height:calc(var(--p) + 25%)}.nacre.n4{width:calc(var(--p) + 33%);height:calc(var(--p) + 33%);border-style:dashed}
+.concept[data-stage="2"] .n1,.concept[data-stage="3"] .n1,.concept[data-stage="4"] .n1,.concept[data-stage="5"] .n1,
+.concept[data-stage="3"] .n2,.concept[data-stage="4"] .n2,.concept[data-stage="5"] .n2,
+.concept[data-stage="4"] .n3,.concept[data-stage="5"] .n3,
+.concept[data-stage="5"] .n4{opacity:1;scale:1}
+.pearl-label{margin:0;color:rgba(233,246,255,.78)}
+.pearl-label span{color:var(--ice)}
+
+.stages{list-style:none;margin:0;padding:0;display:grid;gap:clamp(20px,3vw,28px)}
+.stage{position:relative;padding:28px 28px 26px;border-radius:var(--r-lg);border:1px solid rgba(233,246,255,.14);
+  background:rgba(233,246,255,.05);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  transition:background .5s, border-color .5s, opacity .5s}
+.stage.is-active{background:rgba(233,246,255,.11);border-color:rgba(233,246,255,.38)}
+.st-n{font-family:var(--display);font-weight:700;font-size:14px;letter-spacing:.06em;color:var(--aqua)}
+.stage h3{font-family:var(--display);font-weight:700;margin:10px 0 16px;font-size:clamp(28px,3vw,40px);letter-spacing:-.01em;line-height:1.05;
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.stage h3 small{font-family:var(--font);font-size:12px;color:rgba(233,246,255,.6);letter-spacing:.14em}
+.stage p{margin:0;font-size:16px;line-height:1.6}
+.stage p + p{margin-top:14px;padding-top:14px;border-top:1px solid rgba(233,246,255,.12)}
+.stage p .mono{display:block;margin-bottom:4px;font-size:11px;color:rgba(233,246,255,.55)}
+.st-pearl{color:rgba(233,246,255,.72)}
+.st-spin{color:var(--ice)}
+.st-spin .mono{color:var(--aqua)!important}
+.concept-close{font-family:var(--display);font-weight:700;margin:clamp(56px,8vw,110px) auto 0;text-align:center;font-size:clamp(24px,3.2vw,44px);line-height:1.15;letter-spacing:-.01em;
+  max-width:32ch;background:var(--grad-glyph);-webkit-background-clip:text;background-clip:text;color:transparent;padding:.3em 0 .05em}
+
+@media (max-width:900px){
+  .concept-body{grid-template-columns:1fr;gap:20px}
+  .pearl-stage{top:90px;z-index:2;grid-template-columns:auto 1fr;justify-items:start;align-items:center;gap:16px;
+    padding:12px 16px;border-radius:20px;background:rgba(2,26,66,.72);border:1px solid rgba(233,246,255,.14);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  .pearl-wrap{width:84px}
+  .nacre.n3,.nacre.n4{display:none}
+  .pearl{box-shadow:inset -6px -9px 18px rgba(4,38,90,.45),inset 4px 5px 10px rgba(255,255,255,.7),0 0 24px rgba(111,218,250,.3)}
+}
+@media (prefers-reduced-motion: reduce){.ray,.bubble,.pearl::after{animation:none}.bubble{display:none}.pearl,.nacre{transition:none}}
+
 /* reveal */
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
@@ -297,6 +373,7 @@ footer a:hover{color:var(--ink)}
     </a>
     <nav aria-label="Chính">
       <ul>
+        <li><a href="#concept">Ý niệm</a></li>
         <li><a href="#about">Về XOAY</a></li>
         <li><a href="#history">Hành trình</a></li>
         <li><a href="#champions">Bảng vàng</a></li>
@@ -351,6 +428,70 @@ footer a:hover{color:var(--ink)}
       <span>XOAY Vietnam × VNPS</span>
       <span>Cuộn xuống</span>
     </div>
+  </div>
+</section>
+
+<!-- CONCEPT: Hoà Mình — pearl -->
+<section class="concept" id="concept" aria-labelledby="concept-title" style="--stage:1">
+  <div class="sea" aria-hidden="true">
+    <span class="ray r1"></span><span class="ray r2"></span><span class="ray r3"></span>
+    <span class="bubble" style="--x:12%;--d:14s;--s:6px"></span><span class="bubble" style="--x:28%;--d:19s;--s:4px;--delay:-6s"></span>
+    <span class="bubble" style="--x:47%;--d:16s;--s:8px;--delay:-11s"></span><span class="bubble" style="--x:63%;--d:21s;--s:5px;--delay:-3s"></span>
+    <span class="bubble" style="--x:81%;--d:17s;--s:7px;--delay:-9s"></span><span class="bubble" style="--x:92%;--d:23s;--s:4px;--delay:-15s"></span>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <div class="concept-head">
+      <span class="eyebrow mono reveal">Ý niệm / Hoà Mình — Immersion</span>
+      <h2 id="concept-title" class="reveal">Ngọc trai thành hình<br>trong lòng nước.</h2>
+      <p class="reveal">Không viên ngọc nào sinh ra trên cạn. Nó lớn lên dưới đáy biển, từ một hạt rất nhỏ được bao bọc và bồi đắp từng lớp, qua nhiều tháng, nhiều năm. Người xoay bút cũng vậy: hoà mình vào cây bút, vào cộng đồng và vào thời gian — cho đến khi tự mình toả sáng.</p>
+    </div>
+
+    <div class="concept-body">
+      <div class="pearl-stage" aria-hidden="true">
+        <div class="pearl-wrap">
+          <span class="nacre n1"></span><span class="nacre n2"></span><span class="nacre n3"></span><span class="nacre n4"></span>
+          <div class="pearl"></div>
+        </div>
+        <p class="pearl-label mono"><span id="pearlNum">01</span> / 05 — <span id="pearlName">Hạt nhân</span></p>
+      </div>
+
+      <ol class="stages">
+        <li class="stage reveal" data-stage="1" data-name="Hạt nhân">
+          <span class="st-n">01</span>
+          <h3>Hạt nhân <small class="mono">Nucleus</small></h3>
+          <p class="st-pearl"><span class="mono">Ngọc trai</span>Mọi viên ngọc bắt đầu từ một vật rất nhỏ lọt vào bên trong con trai — một mẩu mô, một ký sinh, hiếm khi là hạt cát như người ta vẫn nghĩ.</p>
+          <p class="st-spin"><span class="mono">Người xoay bút</span>Một cây bút trượt qua ngón cái trong giờ học. Trick đầu tiên — thường là ThumbAround — là hạt nhân của mọi thứ về sau.</p>
+        </li>
+        <li class="stage reveal" data-stage="2" data-name="Túi ngọc">
+          <span class="st-n">02</span>
+          <h3>Túi ngọc <small class="mono">Pearl sac</small></h3>
+          <p class="st-pearl"><span class="mono">Ngọc trai</span>Lớp màng áo của con trai bao lấy vật lạ, tạo thành túi ngọc. Từ đây, quá trình bồi đắp bắt đầu.</p>
+          <p class="st-spin"><span class="mono">Người xoay bút</span>Bạn tìm thấy những người giống mình — một nhóm bạn, một diễn đàn, cộng đồng VNPS. Cái “lạ” được đón nhận và có chỗ để lớn lên.</p>
+        </li>
+        <li class="stage reveal" data-stage="3" data-name="Xà cừ">
+          <span class="st-n">03</span>
+          <h3>Xà cừ <small class="mono">Nacre</small></h3>
+          <p class="st-pearl"><span class="mono">Ngọc trai</span>Túi ngọc tiết ra xà cừ: từng lớp mỏng chưa đến một micromet, chồng lên nhau hàng nghìn lần.</p>
+          <p class="st-spin"><span class="mono">Người xoay bút</span>Mỗi buổi tập là một lớp — mỗi trick, mỗi lần làm rơi bút rồi nhặt lên. Không lớp nào đáng kể khi đứng riêng, nhưng cũng không lớp nào thừa.</p>
+        </li>
+        <li class="stage reveal" data-stage="4" data-name="Ánh ngọc">
+          <span class="st-n">04</span>
+          <h3>Ánh ngọc <small class="mono">Luster</small></h3>
+          <p class="st-pearl"><span class="mono">Ngọc trai</span>Ánh sáng đi xuyên qua các lớp xà cừ rồi phản chiếu lại, tạo nên vẻ óng ánh — thứ không một lớp nào tự có được.</p>
+          <p class="st-spin"><span class="mono">Người xoay bút</span>Phong cách riêng xuất hiện: cách bạn nối combo, nhịp tay, độ sạch. Nó không đến từ một trick, mà từ tất cả các lớp đã có.</p>
+        </li>
+        <li class="stage reveal" data-stage="5" data-name="Trở về biển">
+          <span class="st-n">05</span>
+          <h3>Trở về biển <small class="mono">Return</small></h3>
+          <p class="st-pearl"><span class="mono">Ngọc trai</span>Viên ngọc rời vỏ, nhưng vẫn mang trong mình nước và thời gian của đại dương đã nuôi nó.</p>
+          <p class="st-spin"><span class="mono">Người xoay bút</span>Bạn trở lại cộng đồng — dạy một người mới, quay một video, đứng trên sân khấu XOAY. Và ở đâu đó, một hạt nhân mới bắt đầu.</p>
+        </li>
+      </ol>
+    </div>
+
+    <p class="concept-close reveal">Hoà Mình — để cây bút, cộng đồng và thời gian bồi đắp nên viên ngọc của riêng bạn.</p>
   </div>
 </section>
 
@@ -633,6 +774,23 @@ footer a:hover{color:var(--ink)}
     }), {rootMargin:'0px 0px -8% 0px'});
     els.forEach((el, i) => { el.style.transitionDelay = (i % 4) * 70 + 'ms'; io.observe(el); });
   } else els.forEach(el => el.classList.add('in'));
+
+  // concept: grow the pearl with the stage in view
+  const concept = document.getElementById('concept');
+  if (concept && 'IntersectionObserver' in window) {
+    const stages = [...concept.querySelectorAll('.stage')];
+    const num = document.getElementById('pearlNum'), name = document.getElementById('pearlName');
+    const setStage = el => {
+      const n = el.dataset.stage;
+      concept.dataset.stage = n; concept.style.setProperty('--stage', n);
+      num.textContent = n.padStart(2, '0'); name.textContent = el.dataset.name;
+      stages.forEach(s => s.classList.toggle('is-active', s === el));
+    };
+    const so = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) setStage(e.target); }),
+      {rootMargin: '-45% 0px -45% 0px'});
+    stages.forEach(s => so.observe(s));
+    setStage(stages[0]);
+  }
 
   // theme toggle (per-viewer convenience)
   const root = document.documentElement;
