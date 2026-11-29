@@ -19,6 +19,20 @@ const ROLES = [
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const RATE_LIMIT = 5; // sign-ups per IP per 10 minutes
 const RATE_WINDOW = 600; // seconds
+// Other sites allowed to post sign-ups (the Webflow preview of this page).
+const ALLOWED_ORIGINS = ["https://xoay-2027.webflow.io"];
+
+function corsHeaders(request) {
+  const origin = request.headers.get("origin");
+  if (!ALLOWED_ORIGINS.includes(origin)) return null;
+  return {
+    "access-control-allow-origin": origin,
+    "access-control-allow-methods": "POST, OPTIONS",
+    "access-control-allow-headers": "content-type",
+    "access-control-max-age": "86400",
+    vary: "origin",
+  };
+}
 
 export default {
   async fetch(request, env) {
@@ -29,8 +43,12 @@ export default {
       if (pathname === "/api/health") return json({ ok: true });
 
       if (pathname === "/api/subscribe") {
-        if (request.method !== "POST") return json({ error: "Method not allowed" }, 405, { allow: "POST" });
-        return await subscribe(request, env);
+        const cors = corsHeaders(request);
+        if (request.method === "OPTIONS") return new Response(null, { status: cors ? 204 : 403, headers: cors || {} });
+        if (request.method !== "POST") return json({ error: "Method not allowed" }, 405, { allow: "POST", ...(cors || {}) });
+        const res = await subscribe(request, env);
+        if (cors) for (const [k, v] of Object.entries(cors)) res.headers.set(k, v);
+        return res;
       }
 
       if (pathname === "/api/signups" || pathname === "/api/signups.csv") {
@@ -52,7 +70,7 @@ export default {
 async function subscribe(request, env) {
   // Same-origin only: reject cross-site form posts.
   const origin = request.headers.get("origin");
-  if (origin && origin !== new URL(request.url).origin) {
+  if (origin && origin !== new URL(request.url).origin && !ALLOWED_ORIGINS.includes(origin)) {
     return json({ error: "Forbidden" }, 403);
   }
   if (!(request.headers.get("content-type") || "").includes("application/json")) {
