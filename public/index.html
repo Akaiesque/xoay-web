@@ -159,34 +159,7 @@ section{position:relative}
 .stats span{color:var(--ink-2);font-size:14px}
 @media (max-width:720px){.stats{grid-template-columns:1fr 1fr}.stats div:nth-child(3){border-left:0;padding-left:0}.stats div:nth-child(n+3){border-top:1px solid var(--line)}}
 
-/* bento */
-.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
-.card{position:relative;overflow:hidden;border-radius:var(--r-lg);padding:28px;background:var(--surface);border:1px solid var(--line);
-  min-height:260px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;
-  transition:transform .4s cubic-bezier(.2,.7,.2,1), box-shadow .4s}
-.card:hover{transform:translateY(-4px);box-shadow:0 30px 60px -30px rgba(4,38,90,.35)}
-.card h3{font-family:var(--display);margin:0 0 8px;font-size:clamp(24px,2.4vw,32px);letter-spacing:-.025em;font-weight:700;line-height:1.05}
-.card p{margin:0;color:var(--ink-2);font-size:16px;max-width:40ch}
-.card .tag{align-self:flex-start;padding:6px 12px;border-radius:999px;background:var(--chip)}
-.card.feature{grid-column:span 4;min-height:420px;background:var(--grad-field);color:var(--ice);border:0}
-.card.feature p{color:rgba(233,246,255,.85)}
-.card.feature .tag{background:rgba(233,246,255,.14);color:var(--ice)}
-.card.feature .ghost{position:absolute;right:-8%;top:50%;width:62%;max-width:440px;translate:0 -50%;opacity:.95;
-  filter:drop-shadow(0 18px 28px rgba(0,22,70,.4));transition:rotate 1.2s cubic-bezier(.2,.7,.2,1)}
-.card.feature:hover .ghost{rotate:90deg}
-.card.feature .body{max-width:52%;position:relative}
-.card.tall{grid-column:span 2}
-.card.third{grid-column:span 2}
-.card .glyph{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:var(--grad-field);color:var(--ice);
-  font-family:var(--display);font-weight:800;font-size:26px;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
-@media (max-width:900px){
-  .bento{grid-template-columns:1fr 1fr}
-  .card.feature{grid-column:span 2;min-height:480px;justify-content:flex-end}
-  .card.feature .body{max-width:100%}
-  .card.feature .ghost{right:auto;left:50%;top:8%;translate:-50% 0;width:58%}
-  .card.tall,.card.third{grid-column:span 1}
-}
-@media (max-width:560px){.bento{grid-template-columns:1fr}.card.feature,.card.tall,.card.third{grid-column:span 1}}
+
 
 /* CTA */
 .cta{margin:0 var(--gutter) var(--gutter);border-radius:clamp(24px,3vw,40px);overflow:hidden;isolation:isolate;position:relative;
@@ -220,13 +193,12 @@ footer a:hover{color:var(--ink)}
 /* PS Hội display: give gradient-clipped text room for tall stacked Vietnamese marks, relax tracking */
 .manifesto blockquote .hl,.hero h1 .year{padding:.32em 0 .08em;margin:-.32em 0 -.08em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .hero h1,.cta h2{letter-spacing:-.02em}
-.sec-head h2,.manifesto blockquote,.stats b,.c-year,.card h3,.h-body h3,.theme{letter-spacing:-.01em}
+.sec-head h2,.manifesto blockquote,.stats b,.c-year,.h-body h3,.theme{letter-spacing:-.01em}
 .sec-head h2,.cta h2{line-height:1.02}
 /* hero theme */
 .hero h1{margin-bottom:10px}
 .theme{font-family:var(--display);margin:0 0 22px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;font-size:clamp(26px,3.2vw,42px);font-weight:600;letter-spacing:-.025em;line-height:1.1;color:var(--ice)}
 .theme .mono{font-size:12px;letter-spacing:.24em;padding:6px 12px;border-radius:999px;border:1px solid rgba(233,246,255,.35);color:rgba(233,246,255,.85);align-self:center}
-#program .sec-head p strong{color:var(--ink)}
 /* hero facts */
 .facts{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px;padding:0}
 .facts div{padding:10px 14px;border-radius:14px;background:rgba(233,246,255,.1);border:1px solid rgba(233,246,255,.2);
@@ -271,9 +243,6 @@ footer a:hover{color:var(--ink)}
 .podium a:hover{text-decoration:underline;text-underline-offset:3px}
 @media (max-width:640px){.c-row{grid-template-columns:1fr;gap:12px}}
 
-.card.half{grid-column:span 3}
-@media (max-width:900px){.card.half{grid-column:span 1}}
-@media (max-width:560px){.card.half{grid-column:span 1}}
 
 /* ───────────── concept: Hoà Mình (pearl / ocean) ───────────── */
 .concept{position:relative;isolation:isolate;overflow:clip;margin:var(--gutter);border-radius:clamp(24px,3vw,40px);color:var(--ice);
@@ -354,7 +323,6 @@ footer a:hover{color:var(--ink)}
   html{scroll-behavior:auto}
   .mark,.spin-label{animation:none}
   .reveal{opacity:1;transform:none;transition:none}
-  .card,.card.feature .ghost{transition:none}
 }
 </style>
 </head>
@@ -373,7 +341,6 @@ footer a:hover{color:var(--ink)}
         <li><a href="#about">Về XOAY</a></li>
         <li><a href="#history">Hành trình</a></li>
         <li><a href="#champions">Bảng vàng</a></li>
-        <li><a href="#program">XOAY 2027</a></li>
       </ul>
     </nav>
     <a class="btn btn-ice" href="#join">Nhận tin
@@ -637,54 +604,6 @@ footer a:hover{color:var(--ink)}
           <li class="p1"><a href="https://vnps.info/thanh-vien/lunar" target="_blank" rel="noopener">Lunar</a></li>
         </ol>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- 2027 -->
-<section class="sec" id="program" aria-labelledby="program-title" style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head">
-      <div>
-        <span class="eyebrow mono reveal">XOAY 2027 / Lần thứ 6</span>
-        <h2 id="program-title" class="reveal">Lần thứ sáu,<br>“Hoà Mình”.</h2>
-      </div>
-      <p class="reveal">XOAY 2027 mang chủ đề <strong>“Hoà Mình” — Immersion</strong>. Thời gian và địa điểm sẽ được công bố trên các kênh chính thức của XOAY.</p>
-    </div>
-
-    <div class="bento">
-      <article class="card feature reveal">
-        <span class="tag mono">Thi đấu</span>
-        <img class="ghost" src="assets/xoay-mark.webp" alt="" aria-hidden="true" loading="lazy">
-        <div class="body">
-          <h3>XOAY Battle</h3>
-          <p>Sân khấu đối đầu của mùa giải. Năm mùa, năm nhà vô địch — ai sẽ là cái tên thứ sáu?</p>
-        </div>
-      </article>
-
-      <article class="card tall reveal">
-        <div class="glyph" aria-hidden="true">O</div>
-        <div>
-          <h3>Workshop</h3>
-          <p>Nơi XOAY bắt đầu từ 2022: học trick, sửa form, cùng nhau tiến bộ — cho mọi trình độ.</p>
-        </div>
-      </article>
-
-      <article class="card half reveal">
-        <div class="glyph" aria-hidden="true">A</div>
-        <div>
-          <h3>Chủ đề của năm</h3>
-          <p>Sau Reflection, Dedication, Pen Story và Connection, mùa thứ sáu mang tên “Hoà Mình” — Immersion.</p>
-        </div>
-      </article>
-
-      <article class="card half reveal">
-        <div class="glyph" aria-hidden="true">Y</div>
-        <div>
-          <h3>Kết nối</h3>
-          <p>Gặp gỡ, giao lưu và chụp tấm ảnh tập thể mỗi năm một đông hơn của cộng đồng VNPS.</p>
-        </div>
-      </article>
     </div>
   </div>
 </section>
