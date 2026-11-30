@@ -378,7 +378,7 @@ footer a:hover{color:var(--ink)}
     <div class="mark-stage">
       <svg class="spin-label" viewBox="0 0 300 300" aria-hidden="true">
         <defs><path id="circ" d="M150,150 m-138,0 a138,138 0 1,1 276,0 a138,138 0 1,1 -276,0"/></defs>
-        <text><textPath href="#circ">Workshop / Reflection / Dedication / Pen Story / Connection / Immersion /</textPath></text>
+        <text><textPath href="#circ">Workshop&#160;/ Reflection&#160;/ Dedication&#160;/ Pen&#160;Story&#160;/ Connection&#160;/ Immersion&#160;/&#160;</textPath></text>
       </svg>
       <img class="mark" src="assets/xoay-mark.webp" alt="Biểu tượng XOAY: bốn chữ X, O, A, Y xoay quanh một tâm" width="900" height="900" fetchpriority="high">
     </div>
@@ -631,6 +631,18 @@ footer a:hover{color:var(--ink)}
 </footer>
 
 <script>
+// Spread the ring label evenly around the whole circle, so it closes with the same gap as between words.
+(() => {
+  const t = document.querySelector('.spin-label text');
+  if (!t) return;
+  const fit = () => {
+    const C = 2 * Math.PI * 138;
+    t.style.letterSpacing = '0px';
+    const L = t.getComputedTextLength(), n = t.textContent.length;
+    if (L > 0) t.style.letterSpacing = ((C - L) / n) + 'px';
+  };
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(fit); fit();
+})();
 // Centre the ripple rings on the XOAY mark, as on the brand cover.
 (() => {
   const hero = document.querySelector('.hero'), rings = hero && hero.querySelector('.rings'), mark = hero && hero.querySelector('.mark-stage');
