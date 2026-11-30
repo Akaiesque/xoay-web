@@ -129,13 +129,19 @@ a{color:inherit}
 .spin-label{position:absolute;inset:-6%;animation:spin 40s linear infinite reverse}
 .spin-label text{font-family:var(--mono);font-size:10.5px;letter-spacing:.32em;fill:rgba(233,246,255,.55);text-transform:uppercase}
 /* hero water: drifting ripples + rising bubbles */
-.rings span{animation:ripple 14s cubic-bezier(.25,.6,.35,1) infinite;animation-delay:calc(var(--i) * -2s);opacity:0}
-@keyframes ripple{0%{transform:scale(.55);opacity:0}18%{opacity:1}100%{transform:scale(1.25);opacity:0}}
+.rings span{animation:ripple 9s ease-in-out infinite;animation-delay:calc(var(--i) * -.9s)}
+@keyframes ripple{0%,100%{transform:scale(.96);opacity:.55}50%{transform:scale(1.04);opacity:1}}
 .hero-water{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+/* field sampled from the XOAY 2027 cover: royal left, azure centre, turquoise top-right, sky glow below */
+.hero{background:
+  radial-gradient(40% 50% at 68% 110%, #74e0fc 0%, rgba(101,205,242,.6) 35%, transparent 72%),
+  radial-gradient(65% 95% at 104% 0%, #2bd0dc 0%, rgba(3,167,205,.7) 45%, transparent 80%),
+  radial-gradient(60% 80% at 8% 45%, #003973 0%, transparent 70%),
+  linear-gradient(100deg, #024788 0%, #0154b2 32%, #0a74d6 58%, #0397d0 80%, #20cbd5 100%)}
+.rings span{border-color:rgba(233,246,255,.2)}
+.rings{display:block}.rings span{left:var(--cx,50%);top:var(--cy,50%);translate:-50% -50%}
 .hero-glint{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;mix-blend-mode:screen}
-.hero h1 .year{background:linear-gradient(105deg,transparent 42%,rgba(200,238,255,.35) 47%,#fff 50%,rgba(200,238,255,.35) 53%,transparent 58%) 200% 0/250% 100% no-repeat,var(--grad-glyph);
-  -webkit-background-clip:text;background-clip:text;animation:sheen 6s ease-in-out 1.2s infinite}
-@keyframes sheen{0%{background-position:200% 0,0 0}35%,100%{background-position:-100% 0,0 0}}
+
 .hero::after{content:"";position:absolute;inset:auto 0 0 0;height:38%;z-index:-1;pointer-events:none;
   background:linear-gradient(0deg,rgba(111,218,250,.16),transparent)}
 .hero-meta{position:absolute;left:0;right:0;bottom:24px}
@@ -316,7 +322,6 @@ footer a:hover{color:var(--ink)}
   html{scroll-behavior:auto}
   .mark,.spin-label{animation:none}
   .rings span{animation:none;opacity:1}
-  .hero h1 .year{animation:none}
   .reveal{opacity:1;transform:none;transition:none}
 }
 </style>
@@ -626,6 +631,17 @@ footer a:hover{color:var(--ink)}
 </footer>
 
 <script>
+// Centre the ripple rings on the XOAY mark, as on the brand cover.
+(() => {
+  const hero = document.querySelector('.hero'), rings = hero && hero.querySelector('.rings'), mark = hero && hero.querySelector('.mark-stage');
+  if (!rings || !mark) return;
+  const place = () => {
+    const h = hero.getBoundingClientRect(), m = mark.getBoundingClientRect();
+    rings.style.setProperty('--cx', (m.left - h.left + m.width / 2) + 'px');
+    rings.style.setProperty('--cy', (m.top - h.top + m.height / 2) + 'px');
+  };
+  new ResizeObserver(place).observe(hero); place();
+})();
 // Hero water: bubbles drift up from the bottom; touching the water sends out a ripple.
 (() => {
   const hero = document.querySelector('.hero');
@@ -649,7 +665,7 @@ footer a:hover{color:var(--ink)}
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     gv.width = w * dpr; gv.height = h * dpr;
     gx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const n = Math.round(Math.min(70, w * h / 16000));
+    const n = Math.round(Math.min(32, w * h / 34000));
     bubbles = Array.from({ length: n }, () => make(false));
   };
   const drawBubble = (b, x) => {
@@ -665,11 +681,11 @@ footer a:hover{color:var(--ink)}
     return { x: r.left - hr.left + rand(-pad, r.width + pad), y: r.top - hr.top + rand(-pad, r.height + pad) };
   };
   const addGlint = (x, y, big) => glints.push({ x, y, t: 0, life: rand(.7, 1.3),
-    size: big ? rand(22, 40) : rand(8, 18), rot: rand(0, .8), spin: rand(-.8, .8) });
+    size: big ? rand(12, 20) : rand(5, 10), rot: rand(0, .8), spin: rand(-.8, .8) });
   const spawnGlint = () => {
     const k = Math.random();
-    const p = k < .5 ? spot(markEl, -20) : k < .8 ? spot(yearEl, 0) : { x: rand(0, w), y: rand(0, h) };
-    addGlint(p.x, p.y, Math.random() < .3);
+    const p = k < .7 ? spot(markEl, -20) : spot(yearEl, 0);
+    addGlint(p.x, p.y, Math.random() < .15);
   };
   const drawGlint = (g) => {
     const k = g.t / g.life, s = g.size * Math.sin(Math.PI * k);   // bloom in, fade out
@@ -716,7 +732,7 @@ footer a:hover{color:var(--ink)}
     }
     gx.clearRect(0, 0, w, h);
     nextGlint -= dt;
-    if (nextGlint <= 0) { spawnGlint(); nextGlint = rand(.05, .16); }
+    if (nextGlint <= 0) { spawnGlint(); nextGlint = rand(.35, .8); }
     glints = glints.filter((g) => (g.t += dt) < g.life);
     for (const g of glints) drawGlint(g);
     raf = requestAnimationFrame(frame);
@@ -728,7 +744,7 @@ footer a:hover{color:var(--ink)}
   document.addEventListener('visibilitychange', () => (document.hidden || !visible ? stop() : start()));
   let lastRipple = 0;
   hero.addEventListener('pointermove', (e) => {
-    const now = performance.now(); if (now - lastRipple < 140) return; lastRipple = now;
+    const now = performance.now(); if (now - lastRipple < 320) return; lastRipple = now;
     const rc = hero.getBoundingClientRect();
     ripples.push({ x: e.clientX - rc.left, y: e.clientY - rc.top, t: 0, life: 1.6, max: rand(40, 70) });
     if (ripples.length > 14) ripples.shift();
@@ -736,7 +752,7 @@ footer a:hover{color:var(--ink)}
   hero.addEventListener('pointerdown', (e) => {
     const rc = hero.getBoundingClientRect();
     ripples.push({ x: e.clientX - rc.left, y: e.clientY - rc.top, t: 0, life: 2.2, max: 130 });
-    for (let i = 0; i < 7; i++) addGlint(e.clientX - rc.left + rand(-50, 50), e.clientY - rc.top + rand(-50, 50), i < 2);
+    for (let i = 0; i < 3; i++) addGlint(e.clientX - rc.left + rand(-50, 50), e.clientY - rc.top + rand(-50, 50), i < 1);
   }, { passive: true });
   new ResizeObserver(resize).observe(hero);
   resize(); start();
