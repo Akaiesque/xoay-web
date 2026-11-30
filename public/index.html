@@ -128,6 +128,10 @@ a{color:inherit}
 @keyframes spin{to{transform:rotate(360deg)}}
 .spin-label{position:absolute;inset:-6%;animation:spin 40s linear infinite reverse}
 .spin-label text{font-family:var(--mono);font-size:10.5px;letter-spacing:.32em;fill:rgba(233,246,255,.55);text-transform:uppercase}
+.spin-label .now{fill:#fff;font-weight:600;}
+.spin-label text.glow{fill:transparent}
+.spin-label text.glow .now{fill:#bff1ff;animation:nowglow 3.2s ease-in-out infinite}
+@keyframes nowglow{50%{fill-opacity:.45}}
 /* hero water: drifting ripples + rising bubbles */
 .rings span{animation:ripple 9s ease-in-out infinite;animation-delay:calc(var(--i) * -.9s)}
 @keyframes ripple{0%,100%{transform:scale(.96);opacity:.55}50%{transform:scale(1.04);opacity:1}}
@@ -320,7 +324,7 @@ footer a:hover{color:var(--ink)}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
-  .mark,.spin-label{animation:none}
+  .mark,.spin-label,.spin-label .now{animation:none}
   .rings span{animation:none;opacity:1}
   .reveal{opacity:1;transform:none;transition:none}
 }
@@ -377,8 +381,9 @@ footer a:hover{color:var(--ink)}
 
     <div class="mark-stage">
       <svg class="spin-label" viewBox="0 0 300 300" aria-hidden="true">
-        <defs><path id="circ" d="M150,150 m-138,0 a138,138 0 1,1 276,0 a138,138 0 1,1 -276,0"/></defs>
-        <text><textPath href="#circ">Workshop&#160;/ Reflection&#160;/ Dedication&#160;/ Pen&#160;Story&#160;/ Connection&#160;/ Immersion&#160;/&#160;</textPath></text>
+        <defs><filter id="nowGlow" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="2.4" result="b"/><feComponentTransfer in="b"><feFuncA type="linear" slope="3.2"/></feComponentTransfer></filter><path id="circ" d="M150,150 m-138,0 a138,138 0 1,1 276,0 a138,138 0 1,1 -276,0"/></defs>
+        <text class="glow" filter="url(#nowGlow)"><textPath href="#circ">Workshop&#160;/ Reflection&#160;/ Dedication&#160;/ Pen&#160;Story&#160;/ Connection&#160;/ <tspan class="now">Immersion</tspan>&#160;/&#160;</textPath></text>
+        <text><textPath href="#circ">Workshop&#160;/ Reflection&#160;/ Dedication&#160;/ Pen&#160;Story&#160;/ Connection&#160;/ <tspan class="now">Immersion</tspan>&#160;/&#160;</textPath></text>
       </svg>
       <img class="mark" src="assets/xoay-mark.webp" alt="Biểu tượng XOAY: bốn chữ X, O, A, Y xoay quanh một tâm" width="900" height="900" fetchpriority="high">
     </div>
@@ -633,13 +638,13 @@ footer a:hover{color:var(--ink)}
 <script>
 // Spread the ring label evenly around the whole circle, so it closes with the same gap as between words.
 (() => {
-  const t = document.querySelector('.spin-label text');
+  const all = document.querySelectorAll('.spin-label text'), t = all[all.length - 1];
   if (!t) return;
   const fit = () => {
     const C = 2 * Math.PI * 138;
     t.style.letterSpacing = '0px';
     const L = t.getComputedTextLength(), n = t.textContent.length;
-    if (L > 0) t.style.letterSpacing = ((C - L) / n) + 'px';
+    if (L > 0) all.forEach((el) => (el.style.letterSpacing = ((C - L) / n) + 'px'));
   };
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(fit); fit();
 })();
