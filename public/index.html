@@ -133,7 +133,7 @@ a{color:inherit}
 @keyframes ripple{0%{transform:scale(.55);opacity:0}18%{opacity:1}100%{transform:scale(1.25);opacity:0}}
 .hero-water{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 .hero-glint{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;mix-blend-mode:screen}
-.hero h1 .year{background:linear-gradient(105deg,transparent 42%,rgba(111,218,250,.55) 47%,#fff 50%,rgba(111,218,250,.55) 53%,transparent 58%) 200% 0/250% 100% no-repeat,var(--grad-glyph);
+.hero h1 .year{background:linear-gradient(105deg,transparent 42%,rgba(200,238,255,.35) 47%,#fff 50%,rgba(200,238,255,.35) 53%,transparent 58%) 200% 0/250% 100% no-repeat,var(--grad-glyph);
   -webkit-background-clip:text;background-clip:text;animation:sheen 6s ease-in-out 1.2s infinite}
 @keyframes sheen{0%{background-position:200% 0,0 0}35%,100%{background-position:-100% 0,0 0}}
 .hero::after{content:"";position:absolute;inset:auto 0 0 0;height:38%;z-index:-1;pointer-events:none;
@@ -676,7 +676,7 @@ footer a:hover{color:var(--ink)}
     if (s <= .2) return;
     gx.save(); gx.translate(g.x, g.y); gx.rotate(g.rot + g.spin * g.t);
     const halo = gx.createRadialGradient(0, 0, 0, 0, 0, s * 1.4);
-    halo.addColorStop(0, 'rgba(255,255,255,.55)'); halo.addColorStop(.4, 'rgba(111,218,250,.18)'); halo.addColorStop(1, 'rgba(111,218,250,0)');
+    halo.addColorStop(0, 'rgba(255,255,255,.55)'); halo.addColorStop(.4, 'rgba(220,244,255,.14)'); halo.addColorStop(1, 'rgba(220,244,255,0)');
     gx.fillStyle = halo; gx.beginPath(); gx.arc(0, 0, s * 1.4, 0, 6.2832); gx.fill();
     gx.fillStyle = 'rgba(255,255,255,.95)'; gx.beginPath();
     for (let i = 0; i < 4; i++) {                               // four-point star
