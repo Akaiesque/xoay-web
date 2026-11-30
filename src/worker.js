@@ -4,21 +4,12 @@
  * Static files in /public are served by Workers Static Assets.
  * This script only runs for /api/* (see run_worker_first in wrangler.jsonc).
  *
- *   POST /api/subscribe        { name, email, role }  → stores a sign-up in KV
- *   GET  /api/signups[.csv]    Authorization: Bearer <ADMIN_TOKEN>  → exports sign-ups
+ *   GET  /api/signups[.csv]    Authorization: Bearer <ADMIN_TOKEN>  → exports past sign-ups
+ *
+ * The sign-up form was removed from the site; /api/subscribe no longer exists.
+ * The export stays so sign-ups already stored in KV can still be downloaded.
  *   GET  /api/health           → { ok: true }
  */
-
-const ROLES = [
-  "Người tham dự",
-  "Thí sinh XOAY Battle",
-  "Học viên Workshop",
-  "Nhà tài trợ / Đối tác",
-  "Truyền thông / Báo chí",
-];
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const RATE_LIMIT = 5; // sign-ups per IP per 10 minutes
-const RATE_WINDOW = 600; // seconds
 
 export default {
   async fetch(request, env) {
@@ -27,11 +18,6 @@ export default {
 
     try {
       if (pathname === "/api/health") return json({ ok: true });
-
-      if (pathname === "/api/subscribe") {
-        if (request.method !== "POST") return json({ error: "Method not allowed" }, 405, { allow: "POST" });
-        return await subscribe(request, env);
-      }
 
       if (pathname === "/api/signups" || pathname === "/api/signups.csv") {
         if (request.method !== "GET") return json({ error: "Method not allowed" }, 405, { allow: "GET" });
@@ -48,64 +34,6 @@ export default {
     }
   },
 };
-
-async function subscribe(request, env) {
-  // Same-origin only: reject cross-site form posts.
-  const origin = request.headers.get("origin");
-  if (origin && origin !== new URL(request.url).origin) {
-    return json({ error: "Forbidden" }, 403);
-  }
-  if (!(request.headers.get("content-type") || "").includes("application/json")) {
-    return json({ error: "Unsupported content type" }, 415);
-  }
-  if (Number(request.headers.get("content-length") || 0) > 4096) {
-    return json({ error: "Payload too large" }, 413);
-  }
-
-  let body;
-  try {
-    body = await request.json();
-  } catch {
-    return json({ error: "Dữ liệu không hợp lệ." }, 400);
-  }
-
-  // Honeypot: bots fill the hidden "website" field. Pretend success.
-  if (body.website) return json({ ok: true });
-
-  const name = String(body.name || "").trim().slice(0, 80);
-  const email = String(body.email || "").trim().toLowerCase().slice(0, 254);
-  const role = ROLES.includes(body.role) ? body.role : ROLES[0];
-
-  if (!name) return json({ error: "Vui lòng nhập tên hoặc nickname." }, 400);
-  if (!EMAIL_RE.test(email)) return json({ error: "Email chưa đúng định dạng." }, 400);
-
-  // Simple per-IP rate limit.
-  const ip = request.headers.get("cf-connecting-ip") || "unknown";
-  const rlKey = `rl:${ip}`;
-  const hits = Number((await env.SIGNUPS.get(rlKey)) || 0);
-  if (hits >= RATE_LIMIT) {
-    return json({ error: "Bạn gửi quá nhanh. Vui lòng thử lại sau ít phút." }, 429, { "retry-after": String(RATE_WINDOW) });
-  }
-  await env.SIGNUPS.put(rlKey, String(hits + 1), { expirationTtl: RATE_WINDOW });
-
-  // One record per email; re-submitting updates name/role but keeps the first sign-up date.
-  const key = `signup:${email}`;
-  const existing = await env.SIGNUPS.get(key, "json");
-  const now = new Date().toISOString();
-  const record = {
-    name,
-    email,
-    role,
-    createdAt: existing?.createdAt || now,
-    updatedAt: now,
-    country: request.cf?.country || null,
-    city: request.cf?.city || null,
-  };
-  // Metadata lets the export read everything from list() without one get() per key.
-  await env.SIGNUPS.put(key, JSON.stringify(record), { metadata: record });
-
-  return json({ ok: true, existing: Boolean(existing) }, existing ? 200 : 201);
-}
 
 async function exportSignups(request, env, asCsv) {
   const auth = request.headers.get("authorization") || "";
