@@ -128,6 +128,12 @@ a{color:inherit}
 @keyframes spin{to{transform:rotate(360deg)}}
 .spin-label{position:absolute;inset:-6%;animation:spin 40s linear infinite reverse}
 .spin-label text{font-family:var(--mono);font-size:10.5px;letter-spacing:.32em;fill:rgba(233,246,255,.55);text-transform:uppercase}
+/* hero water: drifting ripples + rising bubbles */
+.rings span{animation:ripple 14s cubic-bezier(.25,.6,.35,1) infinite;animation-delay:calc(var(--i) * -2s);opacity:0}
+@keyframes ripple{0%{transform:scale(.55);opacity:0}18%{opacity:1}100%{transform:scale(1.25);opacity:0}}
+.hero-water{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:38%;z-index:-1;pointer-events:none;
+  background:linear-gradient(0deg,rgba(111,218,250,.16),transparent)}
 .hero-meta{position:absolute;left:0;right:0;bottom:24px}
 .hero-meta .wrap{display:flex;justify-content:space-between;gap:16px;color:rgba(233,246,255,.7)}
 @media (max-width:900px){
@@ -305,6 +311,7 @@ footer a:hover{color:var(--ink)}
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
   .mark,.spin-label{animation:none}
+  .rings span{animation:none;opacity:1}
   .reveal{opacity:1;transform:none;transition:none}
 }
 </style>
@@ -336,6 +343,7 @@ footer a:hover{color:var(--ink)}
   <div class="rings" aria-hidden="true">
     <span style="--i:1"></span><span style="--i:2"></span><span style="--i:3"></span><span style="--i:4"></span><span style="--i:5"></span><span style="--i:6"></span><span style="--i:7"></span>
   </div>
+  <canvas class="hero-water" aria-hidden="true"></canvas>
   <div class="grain" aria-hidden="true"></div>
 
   <div class="wrap hero-inner">
@@ -611,6 +619,79 @@ footer a:hover{color:var(--ink)}
   </div>
 </footer>
 
+<script>
+// Hero water: bubbles drift up from the bottom; touching the water sends out a ripple.
+(() => {
+  const hero = document.querySelector('.hero');
+  const cv = hero && hero.querySelector('.hero-water');
+  if (!cv || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const ctx = cv.getContext('2d');
+  let w = 0, h = 0, dpr = 1, bubbles = [], ripples = [], running = false, last = 0, raf = 0;
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const make = (fromBottom) => {
+    const depth = Math.random();                    // 0 = far, 1 = near
+    return { x: rand(0, w), y: fromBottom ? h + rand(10, h * .4) : rand(0, h),
+      r: 1.2 + depth * depth * 7, v: 14 + depth * 46, a: .18 + depth * .5,
+      ph: rand(0, 6.28), amp: rand(4, 16), f: rand(.6, 1.6) };
+  };
+  const resize = () => {
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    w = hero.clientWidth; h = hero.clientHeight;
+    cv.width = w * dpr; cv.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.round(Math.min(70, w * h / 16000));
+    bubbles = Array.from({ length: n }, () => make(false));
+  };
+  const drawBubble = (b, x) => {
+    const g = ctx.createRadialGradient(x - b.r * .35, b.y - b.r * .35, b.r * .1, x, b.y, b.r);
+    g.addColorStop(0, `rgba(255,255,255,${b.a})`);
+    g.addColorStop(.55, `rgba(233,246,255,${b.a * .25})`);
+    g.addColorStop(1, `rgba(111,218,250,${b.a * .6})`);
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, b.y, b.r, 0, 6.2832); ctx.fill();
+  };
+  const frame = (t) => {
+    const dt = Math.min((t - (last || t)) / 1000, .05); last = t;
+    ctx.clearRect(0, 0, w, h);
+    for (const b of bubbles) {
+      b.y -= b.v * dt; b.ph += b.f * dt;
+      if (b.y < -20) Object.assign(b, make(true));
+      // fade out near the surface
+      const fade = Math.min(1, b.y / (h * .25));
+      const a0 = b.a; b.a = a0 * Math.max(fade, 0);
+      drawBubble(b, b.x + Math.sin(b.ph) * b.amp);
+      b.a = a0;
+    }
+    ripples = ripples.filter((r) => (r.t += dt) < r.life);
+    for (const r of ripples) {
+      const k = r.t / r.life;
+      for (let i = 0; i < 3; i++) {
+        const kk = k - i * .12; if (kk <= 0) continue;
+        ctx.strokeStyle = `rgba(233,246,255,${(1 - kk) * .45})`; ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.ellipse(r.x, r.y, kk * r.max, kk * r.max * .42, 0, 0, 6.2832); ctx.stroke();
+      }
+    }
+    raf = requestAnimationFrame(frame);
+  };
+  const start = () => { if (!running) { running = true; last = 0; raf = requestAnimationFrame(frame); } };
+  const stop = () => { running = false; cancelAnimationFrame(raf); };
+  let visible = true;
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; visible && !document.hidden ? start() : stop(); }).observe(hero);
+  document.addEventListener('visibilitychange', () => (document.hidden || !visible ? stop() : start()));
+  let lastRipple = 0;
+  hero.addEventListener('pointermove', (e) => {
+    const now = performance.now(); if (now - lastRipple < 140) return; lastRipple = now;
+    const rc = hero.getBoundingClientRect();
+    ripples.push({ x: e.clientX - rc.left, y: e.clientY - rc.top, t: 0, life: 1.6, max: rand(40, 70) });
+    if (ripples.length > 14) ripples.shift();
+  }, { passive: true });
+  hero.addEventListener('pointerdown', (e) => {
+    const rc = hero.getBoundingClientRect();
+    ripples.push({ x: e.clientX - rc.left, y: e.clientY - rc.top, t: 0, life: 2.2, max: 130 });
+  }, { passive: true });
+  new ResizeObserver(resize).observe(hero);
+  resize(); start();
+})();
+</script>
 <script>
 (() => {
   // nav state
