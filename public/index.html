@@ -129,6 +129,8 @@ a{color:inherit}
 .spin-label{position:absolute;inset:-6%;animation:spin 40s linear infinite reverse}
 .spin-label text{font-family:var(--mono);font-size:10.5px;letter-spacing:.32em;fill:rgba(233,246,255,.55);text-transform:uppercase}
 .spin-label .now{fill:#fff;font-weight:600;}
+.spin-label .yr{fill-opacity:.6}
+.spin-label .now .yr{fill-opacity:1}
 .spin-label text.glow{fill:transparent}
 .spin-label text.glow .now{fill:#bff1ff;animation:nowglow 3.2s ease-in-out infinite}
 @keyframes nowglow{50%{fill-opacity:.45}}
@@ -382,8 +384,8 @@ footer a:hover{color:var(--ink)}
     <div class="mark-stage">
       <svg class="spin-label" viewBox="0 0 300 300" aria-hidden="true">
         <defs><filter id="nowGlow" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="2.4" result="b"/><feComponentTransfer in="b"><feFuncA type="linear" slope="3.2"/></feComponentTransfer></filter><path id="circ" d="M150,150 m-138,0 a138,138 0 1,1 276,0 a138,138 0 1,1 -276,0"/></defs>
-        <text class="glow" filter="url(#nowGlow)"><textPath href="#circ">Workshop&#160;/ Reflection&#160;/ Dedication&#160;/ Pen&#160;Story&#160;/ Connection&#160;/ <tspan class="now">Immersion</tspan>&#160;/&#160;</textPath></text>
-        <text><textPath href="#circ">Workshop&#160;/ Reflection&#160;/ Dedication&#160;/ Pen&#160;Story&#160;/ Connection&#160;/ <tspan class="now">Immersion</tspan>&#160;/&#160;</textPath></text>
+        <text class="glow" filter="url(#nowGlow)"><textPath href="#circ"><tspan class="yr">2022</tspan>&#160;Workshop&#160;/ <tspan class="yr">2023</tspan>&#160;Reflection&#160;/ <tspan class="yr">2024</tspan>&#160;Dedication&#160;/ <tspan class="yr">2025</tspan>&#160;Pen&#160;Story&#160;/ <tspan class="yr">2026</tspan>&#160;Connection&#160;/ <tspan class="now"><tspan class="yr">2027</tspan>&#160;Immersion</tspan>&#160;/&#160;</textPath></text>
+        <text><textPath href="#circ"><tspan class="yr">2022</tspan>&#160;Workshop&#160;/ <tspan class="yr">2023</tspan>&#160;Reflection&#160;/ <tspan class="yr">2024</tspan>&#160;Dedication&#160;/ <tspan class="yr">2025</tspan>&#160;Pen&#160;Story&#160;/ <tspan class="yr">2026</tspan>&#160;Connection&#160;/ <tspan class="now"><tspan class="yr">2027</tspan>&#160;Immersion</tspan>&#160;/&#160;</textPath></text>
       </svg>
       <img class="mark" src="assets/xoay-mark.webp" alt="Biểu tượng XOAY: bốn chữ X, O, A, Y xoay quanh một tâm" width="900" height="900" fetchpriority="high">
     </div>
