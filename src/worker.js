@@ -5,10 +5,10 @@
  * This script only runs for /api/* (see run_worker_first in wrangler.jsonc).
  *
  *   GET  /api/signups[.csv]    Authorization: Bearer <ADMIN_TOKEN>  → exports past sign-ups
+ *   GET  /api/health           → { ok: true }
  *
  * The sign-up form was removed from the site; /api/subscribe no longer exists.
  * The export stays so sign-ups already stored in KV can still be downloaded.
- *   GET  /api/health           → { ok: true }
  */
 
 export default {
