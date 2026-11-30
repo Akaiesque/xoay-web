@@ -33,7 +33,7 @@ npm run dev            # http://localhost:8787
 
 ## Live
 
-https://xoay-2027.akaiesque.workers.dev
+https://xoayvietnam.com (www.xoayvietnam.com redirects here; also https://xoay-2027.akaiesque.workers.dev)
 
 ## Deploy updates
 

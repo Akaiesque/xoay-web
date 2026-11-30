@@ -4,6 +4,10 @@
   "main": "src/worker.js",
   "compatibility_date": "2025-11-01",
   "observability": { "enabled": true },
+  "routes": [
+    { "pattern": "xoayvietnam.com", "custom_domain": true },
+    { "pattern": "www.xoayvietnam.com", "custom_domain": true }
+  ],
 
   // The static one-pager. Only /api/* runs the Worker script first;
   // every other request is served straight from the asset store.
