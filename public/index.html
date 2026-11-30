@@ -132,6 +132,10 @@ a{color:inherit}
 .rings span{animation:ripple 14s cubic-bezier(.25,.6,.35,1) infinite;animation-delay:calc(var(--i) * -2s);opacity:0}
 @keyframes ripple{0%{transform:scale(.55);opacity:0}18%{opacity:1}100%{transform:scale(1.25);opacity:0}}
 .hero-water{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.hero-glint{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;mix-blend-mode:screen}
+.hero h1 .year{background:linear-gradient(105deg,transparent 42%,rgba(111,218,250,.55) 47%,#fff 50%,rgba(111,218,250,.55) 53%,transparent 58%) 200% 0/250% 100% no-repeat,var(--grad-glyph);
+  -webkit-background-clip:text;background-clip:text;animation:sheen 6s ease-in-out 1.2s infinite}
+@keyframes sheen{0%{background-position:200% 0,0 0}35%,100%{background-position:-100% 0,0 0}}
 .hero::after{content:"";position:absolute;inset:auto 0 0 0;height:38%;z-index:-1;pointer-events:none;
   background:linear-gradient(0deg,rgba(111,218,250,.16),transparent)}
 .hero-meta{position:absolute;left:0;right:0;bottom:24px}
@@ -312,6 +316,7 @@ footer a:hover{color:var(--ink)}
   html{scroll-behavior:auto}
   .mark,.spin-label{animation:none}
   .rings span{animation:none;opacity:1}
+  .hero h1 .year{animation:none}
   .reveal{opacity:1;transform:none;transition:none}
 }
 </style>
@@ -344,6 +349,7 @@ footer a:hover{color:var(--ink)}
     <span style="--i:1"></span><span style="--i:2"></span><span style="--i:3"></span><span style="--i:4"></span><span style="--i:5"></span><span style="--i:6"></span><span style="--i:7"></span>
   </div>
   <canvas class="hero-water" aria-hidden="true"></canvas>
+  <canvas class="hero-glint" aria-hidden="true"></canvas>
   <div class="grain" aria-hidden="true"></div>
 
   <div class="wrap hero-inner">
@@ -626,7 +632,9 @@ footer a:hover{color:var(--ink)}
   const cv = hero && hero.querySelector('.hero-water');
   if (!cv || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const ctx = cv.getContext('2d');
-  let w = 0, h = 0, dpr = 1, bubbles = [], ripples = [], running = false, last = 0, raf = 0;
+  const gv = hero.querySelector('.hero-glint'), gx = gv.getContext('2d');
+  const markEl = hero.querySelector('.mark-stage'), yearEl = hero.querySelector('.year');
+  let w = 0, h = 0, dpr = 1, bubbles = [], ripples = [], glints = [], running = false, last = 0, raf = 0, nextGlint = 0;
   const rand = (a, b) => a + Math.random() * (b - a);
   const make = (fromBottom) => {
     const depth = Math.random();                    // 0 = far, 1 = near
@@ -639,6 +647,8 @@ footer a:hover{color:var(--ink)}
     w = hero.clientWidth; h = hero.clientHeight;
     cv.width = w * dpr; cv.height = h * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    gv.width = w * dpr; gv.height = h * dpr;
+    gx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const n = Math.round(Math.min(70, w * h / 16000));
     bubbles = Array.from({ length: n }, () => make(false));
   };
@@ -648,6 +658,40 @@ footer a:hover{color:var(--ink)}
     g.addColorStop(.55, `rgba(233,246,255,${b.a * .25})`);
     g.addColorStop(1, `rgba(111,218,250,${b.a * .6})`);
     ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, b.y, b.r, 0, 6.2832); ctx.fill();
+  };
+  // Sparkles: four-point glints that bloom and fade, mostly on the mark and on "2027".
+  const spot = (el, pad) => {
+    const hr = hero.getBoundingClientRect(), r = el.getBoundingClientRect();
+    return { x: r.left - hr.left + rand(-pad, r.width + pad), y: r.top - hr.top + rand(-pad, r.height + pad) };
+  };
+  const addGlint = (x, y, big) => glints.push({ x, y, t: 0, life: rand(.7, 1.3),
+    size: big ? rand(22, 40) : rand(8, 18), rot: rand(0, .8), spin: rand(-.8, .8) });
+  const spawnGlint = () => {
+    const k = Math.random();
+    const p = k < .5 ? spot(markEl, -20) : k < .8 ? spot(yearEl, 0) : { x: rand(0, w), y: rand(0, h) };
+    addGlint(p.x, p.y, Math.random() < .3);
+  };
+  const drawGlint = (g) => {
+    const k = g.t / g.life, s = g.size * Math.sin(Math.PI * k);   // bloom in, fade out
+    if (s <= .2) return;
+    gx.save(); gx.translate(g.x, g.y); gx.rotate(g.rot + g.spin * g.t);
+    const halo = gx.createRadialGradient(0, 0, 0, 0, 0, s * 1.4);
+    halo.addColorStop(0, 'rgba(255,255,255,.55)'); halo.addColorStop(.4, 'rgba(111,218,250,.18)'); halo.addColorStop(1, 'rgba(111,218,250,0)');
+    gx.fillStyle = halo; gx.beginPath(); gx.arc(0, 0, s * 1.4, 0, 6.2832); gx.fill();
+    gx.fillStyle = 'rgba(255,255,255,.95)'; gx.beginPath();
+    for (let i = 0; i < 4; i++) {                               // four-point star
+      const a = i * Math.PI / 2;
+      gx.lineTo(Math.cos(a) * s, Math.sin(a) * s);
+      gx.lineTo(Math.cos(a + Math.PI / 4) * s * .14, Math.sin(a + Math.PI / 4) * s * .14);
+    }
+    gx.closePath(); gx.fill();
+    gx.scale(.55, .55); gx.rotate(Math.PI / 4); gx.globalAlpha = .6; gx.beginPath();
+    for (let i = 0; i < 4; i++) {
+      const a = i * Math.PI / 2;
+      gx.lineTo(Math.cos(a) * s, Math.sin(a) * s);
+      gx.lineTo(Math.cos(a + Math.PI / 4) * s * .14, Math.sin(a + Math.PI / 4) * s * .14);
+    }
+    gx.closePath(); gx.fill(); gx.restore();
   };
   const frame = (t) => {
     const dt = Math.min((t - (last || t)) / 1000, .05); last = t;
@@ -670,6 +714,11 @@ footer a:hover{color:var(--ink)}
         ctx.beginPath(); ctx.ellipse(r.x, r.y, kk * r.max, kk * r.max * .42, 0, 0, 6.2832); ctx.stroke();
       }
     }
+    gx.clearRect(0, 0, w, h);
+    nextGlint -= dt;
+    if (nextGlint <= 0) { spawnGlint(); nextGlint = rand(.05, .16); }
+    glints = glints.filter((g) => (g.t += dt) < g.life);
+    for (const g of glints) drawGlint(g);
     raf = requestAnimationFrame(frame);
   };
   const start = () => { if (!running) { running = true; last = 0; raf = requestAnimationFrame(frame); } };
@@ -687,6 +736,7 @@ footer a:hover{color:var(--ink)}
   hero.addEventListener('pointerdown', (e) => {
     const rc = hero.getBoundingClientRect();
     ripples.push({ x: e.clientX - rc.left, y: e.clientY - rc.top, t: 0, life: 2.2, max: 130 });
+    for (let i = 0; i < 7; i++) addGlint(e.clientX - rc.left + rand(-50, 50), e.clientY - rc.top + rand(-50, 50), i < 2);
   }, { passive: true });
   new ResizeObserver(resize).observe(hero);
   resize(); start();
